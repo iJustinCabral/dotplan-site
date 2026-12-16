@@ -1,0 +1,108 @@
+# dotplan — Deterministic Agent Onboarding (/llms.txt)
+
+Repository: https://github.com/iJustinCabral/dotplan
+License: MIT
+Binary: single-binary Rust CLI + read-only SSH `.plan` server (zero C runtime dependencies)
+
+## What dotplan Does
+
+1. Local CLI for authoring a Carmack-style plain-text `plan.txt` stored in your site's Git repo (no database, no sidecars).
+2. Read-only SSH server (`dotplan serve`) that polls `plan.txt` from an HTTP(S) URL or local file into memory and serves raw plain text for `ssh -T` or a minimal scrollable TUI for interactive SSH sessions.
+
+## Agent Guarantees
+
+- No TTY hangs: interactive subcommands (`init` without flags, `fix` without a message, `edit`) detect non-TTY stdin and exit non-zero immediately with exact required flags.
+- Clean streams: data and `plan.txt` output go to `stdout`; diagnostics and errors go to `stderr`.
+- Zero hardcoded defaults: everything comes from `~/.config/dotplan/config.toml`, CLI flags, or env vars (`DOTPLAN_CONFIG`, `DOTPLAN_PLAN_PATH`).
+
+## 1. Install the Binary
+
+Option A — Pre-built release binary (Linux x86_64/aarch64, macOS arm64/x86_64):
+
+```sh
+# Download latest release from GitHub (replace target as needed):
+# Targets: dotplan-linux-x86_64 | dotplan-linux-aarch64 | dotplan-macos-aarch64 | dotplan-macos-x86_64
+curl -fsSL https://github.com/iJustinCabral/dotplan/releases/latest/download/dotplan-linux-x86_64.tar.gz \
+  | tar -xz -C "$HOME/.local/bin"
+chmod +x "$HOME/.local/bin/dotplan"
+```
+
+Option B — Build from source with Cargo:
+
+```sh
+cargo install --git https://github.com/iJustinCabral/dotplan
+```
+
+## 2. Configure Non-Interactively
+
+```sh
+dotplan init \
+  --plan-path /absolute/path/to/your-site/public/plan.txt \
+  --login <username> \
+  --name "<Display Name>" \
+  --project "<Current Project>" \
+  --yes
+```
+
+Optional flags:
+- `--status-file /absolute/path/to/status.txt` (updated with `NOW: <project>` on `dotplan project`)
+- `--commit-prefix "plan:"`
+- `--config /custom/path/config.toml`
+
+If `--plan-path` does not exist, `dotplan init` creates parent directories and scaffolds a valid starter `plan.txt`. If it already exists, `dotplan init` leaves it untouched.
+
+## 3. Authoring Commands (Agent-Safe)
+
+Always pass explicit arguments so commands never prompt interactively:
+
+```sh
+dotplan done "<completed item>"          # appends `* <item>` under today's [YYYY-MM-DD]
+dotplan todo "<open item>"               # appends `- <item>` under today's [YYYY-MM-DD]
+dotplan fix "<resolved item>"            # replaces matching `- ` item in place with `+ `, or appends `+ `
+dotplan project "<project name>"         # updates `Project:` header (and optional status_file)
+dotplan show --json                      # inspect parsed header, sections, and open `- ` items
+dotplan push                             # git add + commit + push plan.txt in its containing repo
+```
+
+Append `-p` / `--push` to `done`, `todo`, `fix`, or `project` to immediately commit and push `plan.txt`.
+
+## 4. Deploy Read-Only SSH Server on a Linux VPS (systemd)
+
+```sh
+# 1. Install binary
+curl -fsSL https://github.com/iJustinCabral/dotplan/releases/latest/download/dotplan-linux-x86_64.tar.gz \
+  | sudo tar -xz -C /usr/local/bin
+sudo chmod 755 /usr/local/bin/dotplan
+
+# 2. (Optional, for port 22 on Ubuntu 24.04) Move admin ssh.socket to port 2222 first:
+sudo mkdir -p /etc/systemd/system/ssh.socket.d
+printf '[Socket]\nListenStream=\nListenStream=2222\n' | sudo tee /etc/systemd/system/ssh.socket.d/override.conf
+sudo systemctl daemon-reload && sudo systemctl restart ssh.socket
+
+# 3. Install hardened systemd unit (unprivileged DynamicUser + CAP_NET_BIND_SERVICE + 64M cap)
+curl -fsSL https://raw.githubusercontent.com/iJustinCabral/dotplan/main/deploy/dotplan.service \
+  | sed 's|https://example.com/plan.txt|https://YOUR-DOMAIN/plan.txt|' \
+  | sudo tee /etc/systemd/system/dotplan.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now dotplan
+```
+
+Verify raw output from any machine:
+
+```sh
+ssh -T -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null YOUR-PLAN-HOST
+```
+
+## 5. Plain-Text File Format (`plan.txt`)
+
+```text
+Login: alice                           Name: Alice
+Project: Current Build
+Updated: 2026-12-15
+
+Plan:
+[2026-12-15]
+* Completed item
+- Open / broken / next-up item
++ Resolved item
+```

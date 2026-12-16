@@ -1,0 +1,439 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+
+const REPO_URL = 'https://github.com/iJustinCabral/dotplan';
+const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
+---
+
+<Layout>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/" class="brand">
+        <span class="brand-sigil">&gt;<span style="color: var(--cyan)">.</span></span>
+        <span>dotplan</span>
+        <span class="brand-tag">v0.1</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#workflow" class="hide-sm">workflow</a>
+        <a href="#setup">install</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href={REPO_URL} class="nav-gh" target="_blank" rel="noreferrer">[ github ↗ ]</a>
+      </nav>
+    </header>
+
+    <div class="telemetry" aria-label="System metadata">
+      <div class="telemetry-left">
+        <span class="status-live"><span class="pulse-dot" aria-hidden="true"></span>LIVE DEMO ONLINE</span>
+        <span>HOST: <span class="tel-val">plan.bytescience.org</span></span>
+        <span>PROTO: <span class="tel-val">SSH-2.0</span></span>
+        <span>FOOTPRINT: <span class="tel-val">~8MB RAM</span></span>
+      </div>
+      <span>LICENSE: <span class="tel-val">MIT · ZERO C DEPS</span></span>
+    </div>
+
+    <main>
+      <!-- 1. Hero with ASCII banner + live try-it command -->
+      <section class="hero">
+        <pre class="ascii-banner" aria-hidden="true">██████╗  ██████╗ ████████╗██████╗ ██╗      █████╗ ███╗   ██╗
+██╔══██╗██╔═══██╗╚══██╔══╝██╔══██╗██║     ██╔══██╗████╗  ██║
+██║  ██║██║   ██║   ██║   ██████╔╝██║     ███████║██╔██╗ ██║
+██║  ██║██║   ██║   ██║   ██╔═══╝ ██║     ██╔══██║██║╚██╗██║
+██████╔╝╚██████╔╝   ██║   ██║     ███████╗██║  ██║██║ ╚████║
+╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝<span class="a-accent">  // .plan over ssh</span></pre>
+
+        <h1>Your engineering log, plain text in Git, readable over SSH.</h1>
+        <p class="hero-sub">
+          A modern take on John Carmack's <code>.plan</code> file. One zero-dependency Rust binary handles
+          local CLI authoring and a public read-only SSH server—no database, no accounts, no bloat.
+        </p>
+
+        <div class="console-frame">
+          <div class="console-head">
+            <span class="console-title">┌─ TTY0 // TRY LIVE SERVER (3 SECONDS)</span>
+            <div class="mode-switch" role="group" aria-label="SSH output mode">
+              <button
+                type="button"
+                class="mode-btn"
+                data-ssh-mode="tui"
+                aria-pressed="true"
+              >
+                TUI
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                data-ssh-mode="raw"
+                aria-pressed="false"
+              >
+                RAW (-T)
+              </button>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <div class="cmd-row">
+              <code class="cmd-text">
+                <span class="prompt-user">$</span><span id="hero-ssh-cmd">ssh justin@plan.bytescience.org</span><span class="cursor-block" aria-hidden="true"></span>
+              </code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="hero-ssh-cmd"
+              >
+                [ Copy ]
+              </button>
+            </div>
+            <p class="console-foot" id="hero-ssh-hint">
+              Connects to a live read-only <code>russh</code> server on port 22 — no password required. Press <code>q</code> to quit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Side-by-side workflow -->
+      <section id="workflow">
+        <div class="sec-rule">// 01 · SIDE-BY-SIDE WORKFLOW</div>
+        <h2>Write locally, read from any terminal.</h2>
+        <p class="section-desc">
+          Author entries in plain text with <code>dotplan</code>, push straight to your site's Git repo, and let
+          <code>dotplan serve</code> poll and stream it live over SSH.
+        </p>
+
+        <div class="ascii-flow" aria-hidden="true">
+          <span class="f-node">[ local cli ]</span>
+          <span class="f-arrow">──▶</span>
+          <span class="f-node">[ public/plan.txt in git ]</span>
+          <span class="f-arrow">──▶</span>
+          <span class="f-node">[ https poll (60s) ]</span>
+          <span class="f-arrow">──▶</span>
+          <span class="f-node">[ ssh :22 tui / raw ]</span>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="term-card">
+            <div class="term-bar">
+              <span class="bar-id">TTY0 // WRITE</span>
+              <span>local shell</span>
+            </div>
+            <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped Rust SSH server" -p
+<span class="t-green">*</span> Shipped Rust SSH server
+<span class="t-muted">Pushed (plan: update 2026-12-15)</span>
+
+<span class="t-green">$</span> dotplan todo "Test local whisper.cpp latency"
+<span class="t-amber">-</span> Test local whisper.cpp latency
+
+<span class="t-green">$</span> dotplan fix
+<span class="t-muted">? Select open item to resolve:</span>
+<span class="t-cyan">&gt; [2026-12-15] Wire /plan.txt into TTY0</span>
+<span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22
+
+<span class="t-green">$</span> dotplan project "Bench Computer v1 (Pi 5)" -p
+<span class="t-bold">Project:</span> Bench Computer v1 (Pi 5)
+<span class="t-muted">Pushed (plan: update 2026-12-15)</span></pre>
+          </div>
+
+          <div class="term-card">
+            <div class="term-bar">
+              <span class="bar-id">TTY1 // READ</span>
+              <div class="mode-switch" role="group" aria-label="Preview format">
+                <button
+                  type="button"
+                  class="mode-btn"
+                  data-preview-mode="tui"
+                  aria-pressed="true"
+                >
+                  SSH TUI
+                </button>
+                <button
+                  type="button"
+                  class="mode-btn"
+                  data-preview-mode="raw"
+                  aria-pressed="false"
+                >
+                  PLAN.TXT
+                </button>
+              </div>
+            </div>
+
+            <pre class="term-body" id="preview-tui"><span class="t-cyan">dotplan</span> <span class="t-dim">· Bench Computer v1 (Pi 5) · updated 2026-12-15</span>
+<span class="t-bold">Login:</span> justin                   <span class="t-bold">Name:</span> Justin (Byte Science)
+<span class="t-bold">Project:</span> Bench Computer v1 (Pi 5)
+<span class="t-bold">Updated:</span> 2026-12-15
+
+<span class="t-cyan">Plan:</span>
+<span class="t-cyan">[2026-12-15]</span>
+<span class="t-green">*</span> Shipped Rust SSH server
+<span class="t-amber">-</span> Test local whisper.cpp latency
+<span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22</pre>
+
+            <pre class="term-body" id="preview-raw" hidden>Login: justin                   Name: Justin (Byte Science)
+Project: Bench Computer v1 (Pi 5)
+Updated: 2026-12-15
+
+Plan:
+[2026-12-15]
+* Shipped Rust SSH server
+- Test local whisper.cpp latency
++ Wire /plan.txt into TTY0 — live on port 22</pre>
+
+            <div class="term-footer" id="preview-tui-footer">
+              <span>j/k ↑/↓ scroll · PgUp/PgDn · g/G · r refresh · q quit</span>
+              <span>[ALL]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Human + Agent setup tabs -->
+      <section id="setup">
+        <div class="sec-rule">// 02 · SETUP (HUMAN + AGENT)</div>
+        <h2>Install in one command—or hand it to your agent.</h2>
+        <p class="section-desc">
+          Every subcommand has deterministic non-interactive flags, clean stdout/stderr separation, and <code>--json</code> output so AI coding agents never hang on a TTY prompt.
+        </p>
+
+        <div class="tabs-shell">
+          <div class="tabs-bar">
+            <div class="tab-list" role="tablist" aria-label="Setup method">
+              <button
+                type="button"
+                role="tab"
+                id="tab-agent"
+                class="tab-btn"
+                aria-selected="true"
+                aria-controls="panel-agent"
+              >
+                01 · Install with an Agent
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-human"
+                class="tab-btn"
+                aria-selected="false"
+                aria-controls="panel-human"
+              >
+                02 · Install Manually
+              </button>
+            </div>
+            <span class="tabs-meta">LINUX X86_64/ARM64 · MACOS</span>
+          </div>
+
+          <!-- Agent Panel -->
+          <div
+            role="tabpanel"
+            id="panel-agent"
+            class="tab-panel"
+            aria-labelledby="tab-agent"
+          >
+            <p class="step-title">One-line prompt for Claude Code, Codex, Cursor, or Antigravity</p>
+            <div class="agent-prompt-box">
+              <p class="agent-prompt-text" id="agent-prompt-cmd">
+                Read <span data-origin-url="/llms.txt">https://github.com/iJustinCabral/dotplan/blob/main/AGENTS.md</span> and set up dotplan for my project: install the binary, scaffold plan.txt, and walk me through deploying dotplan serve.
+              </p>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-target="agent-prompt-cmd"
+              >
+                [ Copy ]
+              </button>
+            </div>
+
+            <div class="inline-links">
+              <a class="chip-link" href="/llms.txt">GET /llms.txt →</a>
+              <a class="chip-link" href={`${REPO_URL}/blob/main/AGENTS.md`} target="_blank" rel="noreferrer">AGENTS.md ↗</a>
+              <a class="chip-link" href="/install.sh">GET /install.sh →</a>
+            </div>
+          </div>
+
+          <!-- Human Panel -->
+          <div
+            role="tabpanel"
+            id="panel-human"
+            class="tab-panel"
+            aria-labelledby="tab-human"
+            hidden
+          >
+            <div class="step-block">
+              <p class="step-title">01 / Binary install (auto-detects OS/arch + SHA256 verify)</p>
+              <div class="code-card">
+                <pre id="human-install-cmd">curl -fsSL <span data-origin-url="/install.sh">https://raw.githubusercontent.com/iJustinCabral/dotplan/main/install.sh</span> | sh</pre>
+                <button type="button" class="copy-btn" data-copy-target="human-install-cmd">[ Copy ]</button>
+              </div>
+              <div class="inline-links">
+                <a class="chip-link" href={`${REPO_URL}/releases/latest`} target="_blank" rel="noreferrer">GitHub Releases ↗</a>
+                <span class="chip-link">or: cargo install --git {REPO_URL}</span>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <p class="step-title">02 / Initialize plan.txt &amp; push your first entry</p>
+              <div class="code-card">
+                <pre id="human-quickstart-cmd">dotplan init --plan-path ./public/plan.txt --login alice --name "Alice" --yes
+dotplan done "Bootstrapped dotplan" -p</pre>
+                <button type="button" class="copy-btn" data-copy-target="human-quickstart-cmd">[ Copy ]</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <p class="step-title">03 / Serve over SSH (or drop into systemd / Docker)</p>
+              <div class="code-card">
+                <pre id="human-serve-cmd">dotplan serve --listen 0.0.0.0:22 --source https://your-site.com/plan.txt --poll-secs 60</pre>
+                <button type="button" class="copy-btn" data-copy-target="human-serve-cmd">[ Copy ]</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Architecture in three bullets -->
+      <section id="architecture">
+        <div class="sec-rule">// 03 · ARCHITECTURE</div>
+        <h2>Simple enough to run forever.</h2>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-head">
+              <span>[01]</span>
+              <span>ZERO DATABASE</span>
+            </div>
+            <pre class="arch-diagram" aria-hidden="true">┌──────────────┐
+│   plan.txt   │ ──▶ git push
+└──────────────┘</pre>
+            <h3>Plain text in Git</h3>
+            <p>
+              <code>plan.txt</code> is the sole source of truth. No SQLite, no sidecars—hand-editing in Vim or VS Code never breaks the parser.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-head">
+              <span>[02]</span>
+              <span>ONE EXECUTABLE</span>
+            </div>
+            <pre class="arch-diagram" aria-hidden="true">dotplan ──┬─▶ cli (author/push)
+          └─▶ serve (russh+tui)</pre>
+            <h3>Single Rust binary</h3>
+            <p>
+              Zero C dependencies (<code>russh</code> + <code>rustls</code> + <code>ratatui</code>). One binary handles both authoring and public SSH hosting.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-head">
+              <span>[03]</span>
+              <span>TINY FOOTPRINT</span>
+            </div>
+            <pre class="arch-diagram" aria-hidden="true">https ──▶ [ ~8MB RAM ] ──▶ :22</pre>
+            <h3>Stateless 512 MB VPS hosting</h3>
+            <p>
+              Polls your public <code>/plan.txt</code> into memory, caps idle sessions and concurrent connections, and runs unprivileged under <code>systemd</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Footer links -->
+    <footer>
+      <div class="footer-inner">
+        <span>EOF · dotplan · MIT LICENSE</span>
+        <div class="footer-links">
+          <a href={REPO_URL} target="_blank" rel="noreferrer">github ↗</a>
+          <a href="/format.txt">plan.txt spec</a>
+          <a href="/llms.txt">/llms.txt</a>
+          <a href={LIVE_PLAN_URL} target="_blank" rel="noreferrer">bytescience.org/plan.txt ↗</a>
+          <button type="button" class="crt-toggle" id="crt-toggle">CRT: ON</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline>
+    // Resolve /llms.txt and /install.sh to the live deployed origin
+    if (window.location.origin && window.location.origin.startsWith('http')) {
+      document.querySelectorAll('[data-origin-url]').forEach((el) => {
+        const path = el.getAttribute('data-origin-url');
+        if (path) el.textContent = window.location.origin + path;
+      });
+    }
+
+    // Hero SSH command toggle (TUI vs Raw)
+    const sshCmd = document.getElementById('hero-ssh-cmd');
+    const sshHint = document.getElementById('hero-ssh-hint');
+    document.querySelectorAll('[data-ssh-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-ssh-mode');
+        document.querySelectorAll('[data-ssh-mode]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        if (mode === 'raw') {
+          sshCmd.textContent = 'ssh -T plan.bytescience.org';
+          sshHint.innerHTML = 'Streams verbatim <code>plan.txt</code> bytes to stdout and exits <code>0</code> — pipe-friendly for scripts.';
+        } else {
+          sshCmd.textContent = 'ssh justin@plan.bytescience.org';
+          sshHint.innerHTML = 'Connects to a live read-only <code>russh</code> server on port 22 — no password required. Press <code>q</code> to quit.';
+        }
+      });
+    });
+
+    // Workflow preview toggle (SSH TUI vs raw plan.txt)
+    const previewTui = document.getElementById('preview-tui');
+    const previewRaw = document.getElementById('preview-raw');
+    const previewFooter = document.getElementById('preview-tui-footer');
+    document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isRaw = btn.getAttribute('data-preview-mode') === 'raw';
+        document.querySelectorAll('[data-preview-mode]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        previewTui.hidden = isRaw;
+        previewFooter.style.display = isRaw ? 'none' : 'flex';
+        previewRaw.hidden = !isRaw;
+      });
+    });
+
+    // Human + Agent setup tabs
+    const tabBtns = document.querySelectorAll('[role="tab"]');
+    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('aria-controls');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        tabPanels.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        const text = target.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = '[ Copied ✓ ]';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        } catch {}
+      });
+    });
+
+    // Subtle CRT scanline toggle
+    const crtToggle = document.getElementById('crt-toggle');
+    if (crtToggle) {
+      crtToggle.addEventListener('click', () => {
+        const off = document.body.classList.toggle('crt-off');
+        crtToggle.textContent = off ? 'CRT: OFF' : 'CRT: ON';
+      });
+    }
+  </script>
+</Layout>

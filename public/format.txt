@@ -1,0 +1,57 @@
+dotplan — Plain-Text plan.txt Format Specification
+==================================================
+
+`plan.txt` is the sole source of truth. There is no database and no JSON
+sidecar. Hand-editing the file is always safe and preserved verbatim.
+
+Example
+-------
+
+Login: alice                           Name: Alice (Workshop)
+Project: Bench Computer v1
+Updated: 2026-12-15
+
+Plan:
+[2026-12-15]
+* Completed item
+- Open / broken / next-up item
++ Resolved item
+
+[2026-12-14]
+* Earlier milestone
+
+Header Rules
+------------
+
+- `Login:` and `Name:` lines (combined or separate) are preserved untouched.
+- Any custom header lines (e.g., `Location:`, `URL:`) are preserved untouched.
+- `Project: <name>` is updated by `dotplan project "<name>"`.
+- `Updated: YYYY-MM-DD` is automatically bumped to today's local date on every
+  write operation.
+
+Date Section Rules
+------------------
+
+- Entries live under `[YYYY-MM-DD]` headers directly below `Plan:`, ordered
+  newest-first.
+- If today's `[YYYY-MM-DD]` header already exists at the top of `Plan:`, new
+  entries append to the end of today's block.
+- Otherwise, a new `[YYYY-MM-DD]` header is inserted directly below `Plan:`
+  with a single blank line separating it from the previous date block.
+
+Entry Prefixes
+--------------
+
+  *   Completed (`dotplan done "<message>"`)
+  -   Open / broken / next-up (`dotplan todo "<message>"`)
+  +   Resolved (`dotplan fix ["<message>"]`)
+
+When `dotplan fix` resolves an existing `- ` entry, it replaces that line in
+place with `+ ` so open items are never duplicated. Standalone fixes append
+`+ <message>` under today's date.
+
+Programmatic Inspection
+-----------------------
+
+Run `dotplan show --json` to parse headers, date sections, and typed entries
+(`done`, `todo`, `fix`, `note`) into JSON without modifying `plan.txt`.
