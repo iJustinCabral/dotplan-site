@@ -1,9 +1,51 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/global.css';
+import directory from '../../public/directory.json';
 
-const REPO_URL = 'https://github.com/iJustinCabral/dotplan';
+const REPO = 'iJustinCabral/dotplan';
+const REPO_URL = `https://github.com/${REPO}`;
+const SITE_REPO_URL = 'https://github.com/iJustinCabral/dotplan-site';
 const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
+
+// Build-time snapshot of public GitHub Release downloads & stars (zero binary telemetry).
+let initialDownloads: number | null = null;
+let initialStars: number | null = null;
+
+try {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'dotplan-site-build',
+  };
+  const [repoRes, relRes] = await Promise.all([
+    fetch(`https://api.github.com/repos/${REPO}`, { headers }),
+    fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers }),
+  ]);
+  if (repoRes.ok) {
+    const repoJson = await repoRes.json();
+    if (typeof repoJson.stargazers_count === 'number') {
+      initialStars = repoJson.stargazers_count;
+    }
+  }
+  if (relRes.ok) {
+    const releases = await relRes.json();
+    if (Array.isArray(releases)) {
+      let total = 0;
+      for (const rel of releases) {
+        for (const asset of rel.assets ?? []) {
+          if (typeof asset.name === 'string' && asset.name.endsWith('.tar.gz')) {
+            total += Number(asset.download_count || 0);
+          }
+        }
+      }
+      initialDownloads = total;
+    }
+  }
+} catch {
+  // Gracefully fall back if offline during local build.
+}
+
+const nodeCount = directory.length;
 ---
 
 <Layout>
@@ -17,6 +59,7 @@ const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
       <nav class="topnav" aria-label="Primary">
         <a href="#workflow" class="hide-sm">workflow</a>
         <a href="#setup">install</a>
+        <a href="#directory" class="hide-sm">directory</a>
         <a href="/llms.txt">llms.txt</a>
         <a href={REPO_URL} class="nav-gh" target="_blank" rel="noreferrer">[ github ↗ ]</a>
       </nav>
@@ -25,11 +68,11 @@ const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
     <div class="telemetry" aria-label="System metadata">
       <div class="telemetry-left">
         <span class="status-live"><span class="pulse-dot" aria-hidden="true"></span>LIVE DEMO ONLINE</span>
-        <span>HOST: <span class="tel-val">plan.bytescience.org</span></span>
-        <span>PROTO: <span class="tel-val">SSH-2.0</span></span>
-        <span>FOOTPRINT: <span class="tel-val">~8MB RAM</span></span>
+        <span>NODES: <span class="tel-val" id="stat-nodes">{nodeCount}</span></span>
+        <span>DOWNLOADS: <span class="tel-val" id="stat-downloads">{initialDownloads ?? '—'}</span></span>
+        <span>STARS: <span class="tel-val" id="stat-stars">{initialStars ?? '—'}</span></span>
       </div>
-      <span>LICENSE: <span class="tel-val">MIT · ZERO C DEPS</span></span>
+      <span>HOST: <span class="tel-val">plan.bytescience.org · ~8MB RAM</span></span>
     </div>
 
     <main>
@@ -344,9 +387,74 @@ dotplan status</pre>
           </article>
         </div>
       </section>
+      <!-- 5. Live .plan Directory (Finger Ring) -->
+      <section id="directory">
+        <div class="sec-rule">// 04 · LIVE .PLAN DIRECTORY (FINGER RING)</div>
+        <h2>Builders publishing over SSH.</h2>
+        <p class="section-desc">
+          An opt-in directory of public <code>dotplan serve</code> nodes. Zero phone-home telemetry—stats above come strictly from public GitHub Releases and this file.
+        </p>
+
+        <div class="dir-shell">
+          <div class="dir-bar">
+            <span class="dir-bar-id">FINGER RING // {nodeCount} ACTIVE {nodeCount === 1 ? 'NODE' : 'NODES'}</span>
+            <span>PUBLIC READ-ONLY SSH</span>
+          </div>
+
+          <ul class="dir-list">
+            {directory.map((entry, idx) => (
+              <li class="dir-row">
+                <span class="dir-idx">#{String(idx + 1).padStart(3, '0')}</span>
+                <div class="dir-meta">
+                  <div class="dir-name-row">
+                    <a class="dir-name" href={entry.site} target="_blank" rel="noreferrer">
+                      {entry.name} ↗
+                    </a>
+                    <span class="dir-handle">@{entry.handle}</span>
+                  </div>
+                  <p class="dir-tagline">{entry.tagline}</p>
+                </div>
+                <div class="dir-actions">
+                  <code class="dir-cmd">
+                    <span class="dir-cmd-prompt">$</span>
+                    <span id={`dir-ssh-${idx}`}>{entry.ssh}</span>
+                  </code>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-target={`dir-ssh-${idx}`}
+                  >
+                    [ Copy ]
+                  </button>
+                  <a class="chip-link" href={entry.plan_url} target="_blank" rel="noreferrer">
+                    plan.txt ↗
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="dir-foot">
+            <p class="dir-foot-text">
+              Hosting your own <code>dotplan serve</code>? Add 6 lines to <code>public/directory.json</code> via PR to join.
+            </p>
+            <div class="dir-foot-actions">
+              <a class="chip-link" href="/directory.json">GET /directory.json →</a>
+              <a
+                class="btn-amber"
+                href={`${SITE_REPO_URL}/edit/main/public/directory.json`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                [ + Add your .plan via PR ↗ ]
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- 5. Footer links -->
+    <!-- 6. Footer links -->
     <footer>
       <div class="footer-inner">
         <span>EOF · dotplan · MIT LICENSE</span>
@@ -354,6 +462,7 @@ dotplan status</pre>
           <a href={REPO_URL} target="_blank" rel="noreferrer">github ↗</a>
           <a href="/format.txt">plan.txt spec</a>
           <a href="/llms.txt">/llms.txt</a>
+          <a href="/directory.json">/directory.json</a>
           <a href={LIVE_PLAN_URL} target="_blank" rel="noreferrer">bytescience.org/plan.txt ↗</a>
           <button type="button" class="crt-toggle" id="crt-toggle">CRT: ON</button>
         </div>
@@ -445,5 +554,58 @@ dotplan status</pre>
         crtToggle.textContent = off ? 'CRT: OFF' : 'CRT: ON';
       });
     }
+
+    // Refresh public GitHub Release download & star counts (10-min sessionStorage cache)
+    (async () => {
+      const CACHE_KEY = 'dotplan_gh_stats_v1';
+      const dlEl = document.getElementById('stat-downloads');
+      const starEl = document.getElementById('stat-stars');
+      if (!dlEl || !starEl) return;
+
+      const applyStats = (dl, stars) => {
+        if (typeof dl === 'number') dlEl.textContent = dl.toLocaleString();
+        if (typeof stars === 'number') starEl.textContent = stars.toLocaleString();
+      };
+
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < 600000) {
+          applyStats(cached.downloads, cached.stars);
+          return;
+        }
+      } catch {}
+
+      try {
+        const [repoRes, relRes] = await Promise.all([
+          fetch('https://api.github.com/repos/iJustinCabral/dotplan'),
+          fetch('https://api.github.com/repos/iJustinCabral/dotplan/releases?per_page=100'),
+        ]);
+        let stars = null;
+        let downloads = null;
+        if (repoRes.ok) {
+          const repo = await repoRes.json();
+          if (typeof repo.stargazers_count === 'number') stars = repo.stargazers_count;
+        }
+        if (relRes.ok) {
+          const releases = await relRes.json();
+          if (Array.isArray(releases)) {
+            downloads = releases.reduce(
+              (sum, rel) =>
+                sum +
+                (rel.assets || [])
+                  .filter((a) => typeof a.name === 'string' && a.name.endsWith('.tar.gz'))
+                  .reduce((s, a) => s + Number(a.download_count || 0), 0),
+              0
+            );
+          }
+        }
+        if (downloads !== null || stars !== null) {
+          applyStats(downloads, stars);
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), downloads, stars }));
+          } catch {}
+        }
+      } catch {}
+    })();
   </script>
 </Layout>

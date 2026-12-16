@@ -1,0 +1,10 @@
+[
+  {
+    "handle": "justin",
+    "name": "Justin (Byte Science)",
+    "ssh": "ssh justin@plan.bytescience.org",
+    "plan_url": "https://bytescience.org/plan.txt",
+    "site": "https://bytescience.org",
+    "tagline": "Physical AI computers, Pi 5 bench hardware, and local robotics builds."
+  }
+]
