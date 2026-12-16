@@ -1,5 +1,6 @@
 # dotplan — Deterministic Agent Onboarding (/llms.txt)
 
+Website: https://dotplan.sh
 Repository: https://github.com/iJustinCabral/dotplan
 License: MIT
 Binary: single-binary Rust CLI + read-only SSH `.plan` server (zero C runtime dependencies)
@@ -17,17 +18,22 @@ Binary: single-binary Rust CLI + read-only SSH `.plan` server (zero C runtime de
 
 ## 1. Install the Binary
 
-Option A — Pre-built release binary (Linux x86_64/aarch64, macOS arm64/x86_64):
+Option A — One-line installer (auto-detects Linux/macOS + x86_64/arm64, verifies SHA256):
 
 ```sh
-# Download latest release from GitHub (replace target as needed):
+curl -fsSL https://dotplan.sh/install.sh | sh
+```
+
+Option B — Direct GitHub Release download (Linux x86_64/aarch64, macOS arm64/x86_64):
+
+```sh
 # Targets: dotplan-linux-x86_64 | dotplan-linux-aarch64 | dotplan-macos-aarch64 | dotplan-macos-x86_64
 curl -fsSL https://github.com/iJustinCabral/dotplan/releases/latest/download/dotplan-linux-x86_64.tar.gz \
   | tar -xz -C "$HOME/.local/bin"
 chmod +x "$HOME/.local/bin/dotplan"
 ```
 
-Option B — Build from source with Cargo:
+Option C — Build from source with Cargo:
 
 ```sh
 cargo install --git https://github.com/iJustinCabral/dotplan
