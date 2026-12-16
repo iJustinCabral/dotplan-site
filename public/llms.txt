@@ -68,6 +68,7 @@ dotplan fix "<resolved item>"            # replaces matching `- ` item in place 
 dotplan project "<project name>"         # switch/create active `Project:` header (and optional status_file)
 dotplan project --rename "<new>" [--from "<old>"]  # rename a project title everywhere in plan.txt
 dotplan project --list                   # list all known projects in plan.txt
+dotplan status [--json]                  # compact summary of active project, updated date, and open `- ` items
 dotplan show --json                      # inspect parsed header, projects, sections, and open `- ` items
 dotplan push                             # git add + commit + push plan.txt in its containing repo
 ```
