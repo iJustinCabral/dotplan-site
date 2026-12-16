@@ -71,8 +71,22 @@ than one project inside a single `plan.txt`, entries are grouped under
 Use `dotplan project` interactively (or `--rename` / `--from` / `--list`) to
 switch, create, or rename projects across the file.
 
-Programmatic Inspection
------------------------
+Programmatic Inspection & Export
+--------------------------------
 
-Run `dotplan show --json` to parse headers, date sections, and typed entries
-(`done`, `todo`, `fix`, `note`) into JSON without modifying `plan.txt`.
+- `dotplan show --json` parses headers, date sections, and typed entries
+  (`done`, `todo`, `fix`, `note`) into JSON without modifying `plan.txt`.
+- `dotplan status [--json]` reports the active project, updated date, and open
+  `- ` item count.
+- `dotplan log --days <N> [--project "<name>"] [--json]` filters recent date
+  blocks for standups or changelogs.
+- `dotplan rss --link <url> [-o ./public/plan.xml]` exports an RSS 2.0 XML feed.
+
+Multi-User .plans/ Mode (v0.3.0+)
+---------------------------------
+
+Pass a local directory of `<user>.txt` files or a `.json` manifest URL to
+`dotplan serve --source ...` to host a team over one SSH endpoint:
+
+- `ssh alice@host` serves `alice.txt`.
+- `ssh team@host` (or `ssh all@host`) serves a chronological merged team view.

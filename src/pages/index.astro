@@ -52,15 +52,16 @@ const nodeCount = directory.length;
   <div class="wrap">
     <header class="topbar">
       <a href="/" class="brand">
-        <span class="brand-sigil">&gt;<span style="color: var(--cyan)">.</span></span>
+        <span class="brand-sigil">&gt;<span class="brand-dot">.</span></span>
         <span>dotplan</span>
-        <span class="brand-tag">v0.3</span>
+        <span class="brand-tag">v0.3.0</span>
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#workflow" class="hide-sm">workflow</a>
         <a href="#setup">install</a>
+        <a href="#reference" class="hide-sm">commands</a>
         <a href="#directory" class="hide-sm">directory</a>
-        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms.txt" class="hide-xs">llms.txt</a>
         <a href={REPO_URL} class="nav-gh" target="_blank" rel="noreferrer">[ github ↗ ]</a>
       </nav>
     </header>
@@ -72,28 +73,34 @@ const nodeCount = directory.length;
         <span>DOWNLOADS: <span class="tel-val" id="stat-downloads">{initialDownloads ?? '—'}</span></span>
         <span>STARS: <span class="tel-val" id="stat-stars">{initialStars ?? '—'}</span></span>
       </div>
-      <span>HOST: <span class="tel-val">plan.bytescience.org · PQ-SSH · ~8MB RAM</span></span>
+      <span>HOST: <span class="tel-val">plan.bytescience.org · ML-KEM PQ-SSH · ~8MB RAM</span></span>
     </div>
 
     <main>
-      <!-- 1. Hero with ASCII banner + live try-it command -->
+      <!-- 1. Hero: Framed 1980s BBS ASCII banner + live try-it console + 3-pill quick install -->
       <section class="hero">
-        <pre class="ascii-banner" aria-hidden="true">██████╗  ██████╗ ████████╗██████╗ ██╗      █████╗ ███╗   ██╗
-██╔══██╗██╔═══██╗╚══██╔══╝██╔══██╗██║     ██╔══██╗████╗  ██║
-██║  ██║██║   ██║   ██║   ██████╔╝██║     ███████║██╔██╗ ██║
-██║  ██║██║   ██║   ██║   ██╔═══╝ ██║     ██╔══██║██║╚██╗██║
-██████╔╝╚██████╔╝   ██║   ██║     ███████╗██║  ██║██║ ╚████║
-╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝<span class="a-accent">  // .plan over ssh</span></pre>
+        <pre class="ascii-banner" aria-hidden="true"><span class="a-frame">┌─ </span><span class="a-accent">&gt;. DOTPLAN</span><span class="a-frame"> ─────────────────────── </span><span class="a-meta">UNIX .PLAN OVER PQ-SSH</span><span class="a-frame"> ── </span><span class="a-accent">v0.3.0</span><span class="a-frame"> ┐</span>
+<span class="a-frame">│                                                                      │</span>
+<span class="a-frame">│</span>     ██████╗  ██████╗ ████████╗██████╗ ██╗      █████╗ ███╗   ██╗     <span class="a-frame">│</span>
+<span class="a-frame">│</span>     ██╔══██╗██╔═══██╗╚══██╔══╝██╔══██╗██║     ██╔══██╗████╗  ██║     <span class="a-frame">│</span>
+<span class="a-frame">│</span>     ██║  ██║██║   ██║   ██║   ██████╔╝██║     ███████║██╔██╗ ██║     <span class="a-frame">│</span>
+<span class="a-frame">│</span>     ██║  ██║██║   ██║   ██║   ██╔═══╝ ██║     ██╔══██║██║╚██╗██║     <span class="a-frame">│</span>
+<span class="a-frame">│</span>     ██████╔╝╚██████╔╝   ██║   ██║     ███████╗██║  ██║██║ ╚████║     <span class="a-frame">│</span>
+<span class="a-frame">│</span>     ╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝     <span class="a-frame">│</span>
+<span class="a-frame">│                                                                      │</span>
+<span class="a-frame">├─ </span><span class="a-meta">TTY0: RUSSH 0.66 · </span><span class="a-accent">MLKEM768X25519-SHA256</span><span class="a-meta"> · </span><span class="a-accent">SOLO / .PLANS/</span><span class="a-meta"> · ~8MB</span><span class="a-frame"> ───┤</span>
+<span class="a-frame">└─ </span><span class="a-meta">READ-ONLY FINGERD FOR THE SSH ERA</span><span class="a-frame"> ───────────── </span><span class="a-meta">NO DB · NO ACCOUNTS</span><span class="a-frame"> ┘</span></pre>
 
         <h1>Your engineering log, plain text in Git, readable over SSH.</h1>
         <p class="hero-sub">
-          A modern take on John Carmack's <code>.plan</code> file. One zero-dependency Rust binary handles
-          local CLI authoring and a public read-only SSH server—no database, no accounts, no bloat.
+          A modern descendant of UNIX <code>fingerd</code> and John Carmack's <code>.plan</code> file. One zero-C-dependency
+          Rust binary handles local CLI authoring, <code>log</code>/<code>rss</code> export, and a post-quantum read-only SSH server
+          (<code>russh 0.66</code>) for solo files or whole <code>.plans/</code> teams—no database, no accounts, no bloat.
         </p>
 
-        <div class="console-frame">
+        <div class="console-frame panel-frame">
           <div class="console-head">
-            <span class="console-title">┌─ TTY0 // TRY LIVE SERVER (3 SECONDS)</span>
+            <span class="console-title">TTY0 // TRY LIVE SERVER (3 SECONDS)</span>
             <div class="mode-switch" role="group" aria-label="SSH output mode">
               <button
                 type="button"
@@ -128,8 +135,23 @@ const nodeCount = directory.length;
               </button>
             </div>
             <p class="console-foot" id="hero-ssh-hint">
-              Connects to a live read-only <code>russh</code> server on port 22 — no password required. Press <code>q</code> to quit.
+              Connects to a live read-only <code>russh 0.66</code> server (<code>mlkem768x25519-sha256</code> PQ-SSH) on port 22 — no password required. Press <code>q</code> to quit.
             </p>
+          </div>
+        </div>
+
+        <div class="install-strip panel-frame" aria-label="Quick install">
+          <div class="install-pills" role="group" aria-label="Package manager">
+            <button type="button" class="mode-btn" data-install-mode="brew" aria-pressed="true">BREW</button>
+            <button type="button" class="mode-btn" data-install-mode="cargo" aria-pressed="false">CARGO</button>
+            <button type="button" class="mode-btn" data-install-mode="curl" aria-pressed="false">CURL</button>
+          </div>
+          <code class="install-cmd">
+            <span class="prompt-user">$</span><span id="hero-install-cmd">brew install iJustinCabral/tap/dotplan</span>
+          </code>
+          <div class="install-actions">
+            <button type="button" class="copy-btn" data-copy-target="hero-install-cmd">[ Copy ]</button>
+            <a href="#setup" class="install-more">agent / docs ↓</a>
           </div>
         </div>
       </section>
@@ -139,42 +161,40 @@ const nodeCount = directory.length;
         <div class="sec-rule">// 01 · SIDE-BY-SIDE WORKFLOW</div>
         <h2>Write locally, read from any terminal.</h2>
         <p class="section-desc">
-          Author entries in plain text with <code>dotplan</code>—blocks auto-sort completed (<code>*</code>), resolved (<code>+</code>), then open (<code>-</code>), support multiple projects in one file, and sync to SSH via <code>ETag</code> polling.
+          Author entries in plain text with <code>dotplan</code>—blocks auto-sort completed (<code>*</code>), resolved (<code>+</code>),
+          then open (<code>-</code>), export <code>log</code> &amp; <code>rss</code> feeds, and serve solo <code>plan.txt</code> or multi-user <code>.plans/</code> teams over PQ-SSH.
         </p>
 
-        <div class="ascii-flow" aria-hidden="true">
-          <span class="f-node">[ local cli ]</span>
-          <span class="f-arrow">──▶</span>
-          <span class="f-node">[ public/plan.txt in git ]</span>
-          <span class="f-arrow">──▶</span>
-          <span class="f-node">[ https etag poll ]</span>
-          <span class="f-arrow">──▶</span>
-          <span class="f-node">[ ssh :22 tui / raw ]</span>
-        </div>
-
         <div class="workflow-grid">
-          <div class="term-card">
+          <div class="term-card panel-frame">
             <div class="term-bar">
               <span class="bar-id">TTY0 // WRITE</span>
               <span>local shell</span>
             </div>
-            <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped PQ SSH + multi-user mode" -p
-<span class="t-green">*</span> Shipped PQ SSH + multi-user mode
+            <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped v0.3.0 PQ-SSH + .plans/" -p
+<span class="t-green">*</span> Shipped v0.3.0 PQ-SSH + .plans/
 <span class="t-muted">Pushed (plan: update 2026-12-16)</span>
+
+<span class="t-green">$</span> dotplan project --rename "Bench Computer v2"
+<span class="t-muted">Renamed project -&gt; Bench Computer v2</span>
 
 <span class="t-green">$</span> dotplan fix
 <span class="t-muted">? Select open item to resolve:</span>
-<span class="t-cyan">&gt; [2026-12-16 · dotplan] Wire /plan.txt into TTY0</span>
-<span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22
+<span class="t-cyan">&gt; [2026-12-16 · dotplan] Wire ETag 304 cache</span>
+<span class="t-magenta">+</span> Wire ETag 304 cache — 0 bytes when idle
 
-<span class="t-green">$</span> dotplan log --days 7
+<span class="t-green">$</span> dotplan log --days 7 --project dotplan
 <span class="t-cyan">[2026-12-16]</span> <span class="t-dim"># dotplan · 3 entries</span>
 
-<span class="t-green">$</span> dotplan rss --link https://bytescience.org/plan.txt -o public/plan.xml
-<span class="t-muted">Wrote RSS feed to public/plan.xml</span></pre>
+<span class="t-green">$</span> dotplan rss --link https://site/plan.txt -o plan.xml
+<span class="t-muted">Wrote RSS 2.0 feed to plan.xml</span></pre>
+            <div class="term-footer">
+              <span>auto-sort: * done → + fix → - todo</span>
+              <span>[GIT PUSH]</span>
+            </div>
           </div>
 
-          <div class="term-card">
+          <div class="term-card panel-frame">
             <div class="term-bar">
               <span class="bar-id">TTY1 // READ</span>
               <div class="mode-switch" role="group" aria-label="Preview format">
@@ -194,6 +214,14 @@ const nodeCount = directory.length;
                 >
                   PLAN.TXT
                 </button>
+                <button
+                  type="button"
+                  class="mode-btn"
+                  data-preview-mode="team"
+                  aria-pressed="false"
+                >
+                  TEAM (.PLANS/)
+                </button>
               </div>
             </div>
 
@@ -205,12 +233,12 @@ const nodeCount = directory.length;
 <span class="t-cyan">Plan:</span>
 <span class="t-cyan">[2026-12-16]</span>
 <span class="t-dim">#</span> <span class="t-proj">dotplan</span>
-<span class="t-green">*</span> Shipped Rust SSH server
-<span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22
-<span class="t-amber">-</span> Add multi-user .plans/ directory mode
+<span class="t-green">*</span> Shipped v0.3.0 PQ-SSH + .plans/
+<span class="t-magenta">+</span> Wire ETag 304 cache — 0 bytes when idle
+<span class="t-amber">-</span> Add Finger Ring node health check script
 
-<span class="t-dim">#</span> <span class="t-proj">Bench Computer v1 (Pi 5)</span>
-<span class="t-amber">-</span> Flash Pi OS and test local whisper.cpp latency</pre>
+<span class="t-dim">#</span> <span class="t-proj">Bench Computer v2</span>
+<span class="t-amber">-</span> Measure local whisper.cpp latency on Pi 5</pre>
 
             <pre class="term-body" id="preview-raw" hidden>Login: justin                   Name: Justin (Byte Science)
 Project: dotplan
@@ -219,16 +247,35 @@ Updated: 2026-12-16
 Plan:
 [2026-12-16]
 # dotplan
-* Shipped Rust SSH server
-+ Wire /plan.txt into TTY0 — live on port 22
-- Add multi-user .plans/ directory mode
+* Shipped v0.3.0 PQ-SSH + .plans/
++ Wire ETag 304 cache — 0 bytes when idle
+- Add Finger Ring node health check script
 
-# Bench Computer v1 (Pi 5)
-- Flash Pi OS and test local whisper.cpp latency</pre>
+# Bench Computer v2
+- Measure local whisper.cpp latency on Pi 5</pre>
 
-            <div class="term-footer" id="preview-tui-footer">
-              <span>j/k ↑/↓ · / search · ? help · r refresh · q quit</span>
-              <span>[ALL]</span>
+            <pre class="term-body" id="preview-team" hidden><span class="t-bold">Team:</span> 3 members (alice, bob, justin)
+<span class="t-bold">Updated:</span> 2026-12-16
+<span class="t-bold">Members:</span> <span class="t-muted">ssh alice@&lt;host&gt; · ssh bob@&lt;host&gt; · ssh justin@&lt;host&gt;</span>
+
+<span class="t-cyan">Plan:</span>
+<span class="t-cyan">[2026-12-16]</span>
+<span class="t-dim">#</span> <span class="t-proj">alice · firmware</span>
+<span class="t-green">*</span> Verified UART DMA ring buffer at 115200 baud
+<span class="t-magenta">+</span> Fixed I2C pull-up bounce on rev2 PCB
+<span class="t-amber">-</span> Profile deep-sleep draw on bench PSU
+
+<span class="t-dim">#</span> <span class="t-proj">bob · netstack</span>
+<span class="t-green">*</span> Cut packet-parser allocs to zero in hot path
+<span class="t-amber">-</span> Benchmark WireGuard MTU across LTE link
+
+<span class="t-dim">#</span> <span class="t-proj">justin · dotplan</span>
+<span class="t-green">*</span> Shipped v0.3.0 PQ-SSH + .plans/ team mode
+<span class="t-magenta">+</span> Wire ETag 304 across manifest poll — 0 bytes when idle</pre>
+
+            <div class="term-footer" id="preview-footer">
+              <span id="preview-footer-left">j/k ↑/↓ · / search · ? help · r refresh · q quit</span>
+              <span id="preview-footer-right">[PQ-SSH · ALL]</span>
             </div>
           </div>
         </div>
@@ -242,7 +289,7 @@ Plan:
           Every subcommand has deterministic non-interactive flags, clean stdout/stderr separation, and <code>--json</code> output so AI coding agents never hang on a TTY prompt.
         </p>
 
-        <div class="tabs-shell">
+        <div class="tabs-shell panel-frame">
           <div class="tabs-bar">
             <div class="tab-list" role="tablist" aria-label="Setup method">
               <button
@@ -266,7 +313,7 @@ Plan:
                 02 · Install Manually
               </button>
             </div>
-            <span class="tabs-meta">LINUX X86_64/ARM64 · MACOS</span>
+            <span class="tabs-meta">LINUX X86_64/ARM64 · MACOS · CRATES.IO</span>
           </div>
 
           <!-- Agent Panel -->
@@ -279,7 +326,7 @@ Plan:
             <p class="step-title">One-line prompt for Claude Code, Codex, Cursor, or Antigravity</p>
             <div class="agent-prompt-box">
               <p class="agent-prompt-text" id="agent-prompt-cmd">
-                Read <span class="t-cyan">https://dotplan.sh/llms.txt</span> and set up dotplan for my project: install the binary, scaffold plan.txt, and walk me through deploying dotplan serve.
+                Read <span class="t-cyan" data-origin-url="/llms.txt">https://dotplan.sh/llms.txt</span> and set up dotplan for my project: install the binary, scaffold plan.txt, and walk me through deploying dotplan serve.
               </p>
               <button
                 type="button"
@@ -306,35 +353,43 @@ Plan:
             hidden
           >
             <div class="step-block">
-              <p class="step-title">01 / Install via Homebrew or one-line shell script (SHA256 verified)</p>
+              <p class="step-title">01 / Install via Homebrew, Cargo (crates.io), or SHA256-verified shell script</p>
               <div class="code-card">
                 <pre id="human-brew-cmd">brew install iJustinCabral/tap/dotplan</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-brew-cmd">[ Copy ]</button>
               </div>
-              <div class="code-card" style="margin-top: 8px;">
+              <div class="code-card">
+                <pre id="human-cargo-cmd">cargo install dotplan</pre>
+                <button type="button" class="copy-btn" data-copy-target="human-cargo-cmd">[ Copy ]</button>
+              </div>
+              <div class="code-card">
                 <pre id="human-install-cmd">curl -fsSL https://dotplan.sh/install.sh | sh</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-install-cmd">[ Copy ]</button>
               </div>
               <div class="inline-links">
                 <a class="chip-link" href={`${REPO_URL}/releases/latest`} target="_blank" rel="noreferrer">GitHub Releases ↗</a>
-                <a class="chip-link" href="https://crates.io/crates/dotplan" target="_blank" rel="noreferrer">crates.io: cargo install dotplan ↗</a>
+                <a class="chip-link" href="https://crates.io/crates/dotplan" target="_blank" rel="noreferrer">crates.io/crates/dotplan ↗</a>
               </div>
             </div>
 
             <div class="step-block">
-              <p class="step-title">02 / Initialize plan.txt, check status &amp; push your first entry</p>
+              <p class="step-title">02 / Initialize plan.txt, log entries &amp; export RSS</p>
               <div class="code-card">
                 <pre id="human-quickstart-cmd">dotplan init --plan-path ./public/plan.txt --login alice --name "Alice" --yes
 dotplan done "Bootstrapped dotplan" -p
-dotplan status</pre>
+dotplan log --days 7 &amp;&amp; dotplan rss --link https://your-site.com/plan.txt -o ./public/plan.xml</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-quickstart-cmd">[ Copy ]</button>
               </div>
             </div>
 
             <div class="step-block">
-              <p class="step-title">03 / Serve over SSH (or drop into systemd / Docker)</p>
+              <p class="step-title">03 / Serve solo plan.txt or a multi-user .plans/ team over PQ-SSH</p>
               <div class="code-card">
-                <pre id="human-serve-cmd">dotplan serve --listen 0.0.0.0:22 --source https://your-site.com/plan.txt --poll-secs 60</pre>
+                <pre id="human-serve-cmd"># Solo mode (HTTP(S) URL or local file):
+dotplan serve --listen 0.0.0.0:22 --source https://your-site.com/plan.txt --poll-secs 60
+
+# Multi-user team mode (.plans/*.txt directory or manifest .json URL):
+dotplan serve --listen 0.0.0.0:22 --source /var/www/.plans --poll-secs 60</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-serve-cmd">[ Copy ]</button>
               </div>
             </div>
@@ -342,64 +397,241 @@ dotplan status</pre>
         </div>
       </section>
 
-      <!-- 4. Architecture in three bullets -->
+      <!-- 4. Architecture & Network Topology -->
       <section id="architecture">
-        <div class="sec-rule">// 03 · ARCHITECTURE</div>
+        <div class="sec-rule">// 03 · ARCHITECTURE &amp; TOPOLOGY</div>
         <h2>Simple enough to run forever.</h2>
 
+        <div class="arch-schematic panel-frame" aria-label="System architecture topology">
+          <div class="term-bar">
+            <span class="bar-id">SYS // TOPOLOGY</span>
+            <span>ZERO DB · STATELESS ETAG POLL · ~8MB RAM</span>
+          </div>
+          <pre class="arch-schematic-body schematic-desktop" aria-hidden="true"><code>┌──────────────────────┐     git push     ┌────────────────────────────┐
+│  <span class="t-cyan">LOCAL CLI (dotplan)</span> │ <span class="t-amber">───────────────▶</span> │  <span class="t-cyan">GIT / STATIC ORIGIN</span>       │
+│  done · todo · fix   │                  │  plan.txt       (solo)     │
+│  project · status    │                  │  .plans/*.txt   (team)     │
+│  log --days · rss    │                  │  manifest.json  (remote)   │
+└──────────────────────┘                  └─────────────┬──────────────┘
+                                                        │
+                                     HTTPS ETag / 304   │  poll (60s)
+                                     (zero-byte idle)   <span class="t-amber">▼</span>
+┌──────────────────────────────────────────────────────────────────────┐
+│  <span class="t-cyan">dotplan serve :22</span>  [ <span class="t-cyan">russh 0.66 · mlkem768x25519-sha256 PQ-KEX</span> ]    │
+│  Ed25519 · read-only · ~8MB RAM · 64 conn cap · systemd DynamicUser  │
+└──────────┬───────────────────────┬───────────────────────┬───────────┘
+           │                       │                       │
+     <span class="t-green">ssh user@host</span>            <span class="t-green">ssh -T host</span>            <span class="t-green">ssh team@host</span>
+     (interactive)            (pipe / raw)          (.plans/ merged)
+           <span class="t-amber">▼</span>                       <span class="t-amber">▼</span>                       <span class="t-amber">▼</span>
+┌────────────────────┐  ┌────────────────────┐  ┌──────────────────────┐
+│  <span class="t-cyan">SSH TUI (ratatui)</span> │  │  <span class="t-cyan">RAW STDOUT (-T)</span>   │  │  <span class="t-cyan">MULTI-USER TEAM</span>     │
+│  j/k · / search    │  │  verbatim plan.txt │  │  merged by date      │
+│  r refresh · q     │  │  exit 0 · scripts  │  │  alice@ · bob@ · all │
+└────────────────────┘  └────────────────────┘  └──────────────────────┘</code></pre>
+          <pre class="arch-schematic-body schematic-mobile" aria-hidden="true"><code>┌───────────────────────────┐
+│   <span class="t-cyan">dotplan CLI / Agent</span>     │
+│   done · fix · log · rss  │
+└─────────────┬─────────────┘
+              │ git push
+              <span class="t-amber">▼</span>
+┌───────────────────────────┐
+│  <span class="t-cyan">plan.txt  /  .plans/</span>     │
+│  plain text in git        │
+└─────────────┬─────────────┘
+              │ HTTPS ETag / 304
+              <span class="t-amber">▼</span>
+┌───────────────────────────┐
+│ <span class="t-cyan">dotplan serve (russh :22)</span> │
+│ <span class="t-green">mlkem768x25519</span> · ~8MB RAM │
+│ TUI | -T raw | team@host  │
+└───────────────────────────┘</code></pre>
+        </div>
+
         <div class="arch-grid">
-          <article class="arch-card">
+          <article class="arch-card panel-frame">
             <div class="arch-head">
               <span>[01]</span>
               <span>ZERO DATABASE</span>
             </div>
-            <pre class="arch-diagram" aria-hidden="true">┌──────────────┐
-│   plan.txt   │ ──▶ git push
-└──────────────┘</pre>
+            <pre class="arch-diagram" aria-hidden="true">┌──────────────┐  * done
+│ plan.txt     │  + resolved
+│ [YYYY-MM-DD] │  - open
+│ # Project    ├──▶ git push
+└──────────────┘  (sole truth)</pre>
             <h3>Plain text in Git</h3>
             <p>
               <code>plan.txt</code> is the sole source of truth—auto-sorted (<code>*</code> → <code>+</code> → <code>-</code>), optional multi-project <code># Headings</code>, and hand-editing never breaks the parser.
             </p>
           </article>
 
-          <article class="arch-card">
+          <article class="arch-card panel-frame">
             <div class="arch-head">
               <span>[02]</span>
               <span>ONE EXECUTABLE</span>
             </div>
-            <pre class="arch-diagram" aria-hidden="true">dotplan ──┬─▶ cli (author/push)
-          └─▶ serve (russh+tui)</pre>
+            <pre class="arch-diagram" aria-hidden="true">          ┌─▶ cli (log / rss)
+          │   [--json, status]
+dotplan ──┤
+ (1 bin)  └─▶ serve (:22)
+              russh PQ + tui</pre>
             <h3>Single Rust binary</h3>
             <p>
-              Zero C dependencies (<code>russh</code> + <code>mlkem768x25519</code> PQ KEX + <code>ratatui</code>). Local CLI with <code>log</code> &amp; <code>rss</code> export plus an interactive SSH TUI with <code>/</code> search.
+              Zero C dependencies (<code>russh 0.66</code> + <code>mlkem768x25519</code> PQ-KEX + <code>ratatui</code>). Local CLI with <code>log</code> &amp; <code>rss</code> export plus an interactive SSH TUI with <code>/</code> search.
             </p>
           </article>
 
-          <article class="arch-card">
+          <article class="arch-card panel-frame">
             <div class="arch-head">
               <span>[03]</span>
               <span>SOLO OR MULTI-USER</span>
             </div>
-            <pre class="arch-diagram" aria-hidden="true">https / .plans/ ──▶ [ ~8MB RAM ] ──▶ :22</pre>
+            <pre class="arch-diagram" aria-hidden="true">plan.txt ─┐   ETag 304
+          ├─▶ [ ~8MB :22 ]
+.plans/ ──┘     ├─▶ alice@host
+                ├─▶ team@host
+                └─▶ -T (raw)</pre>
             <h3>Stateless 512 MB VPS hosting</h3>
             <p>
-              Serve one <code>plan.txt</code> or a whole <code>.plans/</code> team directory (<code>ssh alice@host</code> + merged team view) with conditional <code>ETag</code> polling under <code>systemd</code>.
+              Serve one <code>plan.txt</code> or a whole <code>.plans/</code> team directory (<code>ssh alice@host</code> + merged <code>team@host</code> view) with conditional <code>ETag</code> polling under <code>systemd</code>.
             </p>
           </article>
         </div>
       </section>
-      <!-- 5. Live .plan Directory (Finger Ring) -->
-      <section id="directory">
-        <div class="sec-rule">// 04 · LIVE .PLAN DIRECTORY (FINGER RING)</div>
-        <h2>Builders publishing over SSH.</h2>
+
+      <!-- 5. v0.3.0 Command Pocket Reference -->
+      <section id="reference">
+        <div class="sec-rule">// 04 · v0.3.0 COMMAND REFERENCE</div>
+        <h2>Twelve verbs. Zero interactive traps.</h2>
         <p class="section-desc">
-          An opt-in directory of public <code>dotplan serve</code> nodes. Zero phone-home telemetry—stats above come strictly from public GitHub Releases and this file.
+          Every subcommand runs cleanly in scripts and AI coding agents—inspect state with <code>--json</code>, export recent logs or RSS, or serve a whole team from one binary.
         </p>
 
-        <div class="dir-shell">
+        <div class="cmd-ref-shell panel-frame">
+          <div class="cmd-ref-bar">
+            <span class="cmd-ref-id">REF // POCKET CARD (v0.3.0)</span>
+            <div class="cmd-ref-controls">
+              <div class="mode-switch cmd-ref-toggle-hide-sm" role="group" aria-label="Reference layout">
+                <button type="button" class="mode-btn" data-ref-mode="card" aria-pressed="true">ASCII CARD</button>
+                <button type="button" class="mode-btn" data-ref-mode="grid" aria-pressed="false">3-BANK GRID</button>
+              </div>
+              <button type="button" class="copy-btn cmd-ref-toggle-hide-sm" data-copy-target="pocket-card-raw">[ Copy Card ]</button>
+            </div>
+          </div>
+
+          <div class="pocket-card-wrap" id="ref-view-card">
+            <pre class="pocket-card-body"><code id="pocket-card-raw"><span class="t-dim">┌─ </span><span class="t-cyan">&gt;. DOTPLAN</span><span class="t-dim"> ──────────── </span><span class="t-amber">UNIX POCKET REFERENCE CARD</span><span class="t-dim"> ───────── </span><span class="t-cyan">v0.3.0</span><span class="t-dim"> ┐</span>
+<span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
+<span class="t-dim">│</span> <span class="t-amber">AUTHORING</span>  <span class="t-muted">(auto-sorts * done -&gt; + fix -&gt; - todo; -p pushes via git)</span> <span class="t-dim">│</span>
+<span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">init</span>     <span class="t-cyan">--plan-path &lt;f&gt; --login &lt;u&gt; --yes</span>  <span class="t-muted">Bootstrap file</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">done</span>     <span class="t-cyan">"&lt;msg&gt;" [-P &lt;proj&gt;] [-p]</span>           <span class="t-muted">Log * completed</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">todo</span>     <span class="t-cyan">"&lt;msg&gt;" [-P &lt;proj&gt;] [-p]</span>           <span class="t-muted">Log - open item</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">fix</span>      <span class="t-cyan">["&lt;msg&gt;"] [-P &lt;proj&gt;] [-p]</span>         <span class="t-muted">Resolve - to +</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">project</span>  <span class="t-cyan">["&lt;name&gt;" | --rename | --list]</span>     <span class="t-muted">Switch / rename</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">edit</span>                                        <span class="t-muted">Open in $EDITOR</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
+<span class="t-dim">│</span> <span class="t-amber">INSPECTION, EXPORT &amp; SYNC</span>  <span class="t-muted">(agent-safe --json: status / log / show)</span>  <span class="t-dim">│</span>
+<span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">status</span>   <span class="t-cyan">[--json]</span>                           <span class="t-muted">Active + open -</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">log</span>      <span class="t-cyan">--days &lt;N&gt; [-P &lt;proj&gt;] [--json]</span>    <span class="t-muted">Recent blocks</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">rss</span>      <span class="t-cyan">--link &lt;url&gt; [-o plan.xml]</span>         <span class="t-muted">Export RSS 2.0</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">show</span>     <span class="t-cyan">[--json]</span>                           <span class="t-muted">Print plan.txt</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">push</span>                                        <span class="t-muted">Git add/ci/push</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
+<span class="t-dim">│</span> <span class="t-amber">DAEMON &amp; CLIENT</span>  <span class="t-muted">(russh 0.66 · mlkem768x25519-sha256 PQ-SSH)</span>         <span class="t-dim">│</span>
+<span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">serve</span>    <span class="t-cyan">--source &lt;url|file|.plans/&gt;</span>        <span class="t-muted">Start :2222/:22</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-green">ssh alice@host</span>   <span class="t-muted">Interactive TUI (j/k, /, ?, r, q)</span>  <span class="t-muted">Solo or member</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-green">ssh team@host</span>    <span class="t-muted">Merged chronological team feed</span>     <span class="t-muted">.plans/ mode</span>    <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-green">ssh -T host</span>      <span class="t-muted">Raw verbatim plan.txt to stdout</span>    <span class="t-muted">Exit 0, pipes</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
+<span class="t-dim">├─ </span><span class="t-muted">INSTALL: </span><span class="t-cyan">brew install iJustinCabral/tap/dotplan</span><span class="t-dim"> ────────────────────┤</span>
+<span class="t-dim">└─ </span><span class="t-muted">CRATES: </span><span class="t-cyan">cargo install dotplan</span><span class="t-dim"> ───── </span><span class="t-muted">ENV: DOTPLAN_CONFIG · MIT</span><span class="t-dim"> ──────┘</span></code></pre>
+          </div>
+
+          <div class="cmd-ref-grid" id="ref-view-grid" hidden>
+            <div class="cmd-bank">
+              <p class="cmd-bank-head">BANK 01 · AUTHOR</p>
+              <ul class="cmd-list">
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">done</span> <span class="c-flag">"&lt;msg&gt;" [-P] [-p]</span></code>
+                  <span class="cmd-gloss">Append * completed item</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">todo</span> <span class="c-flag">"&lt;msg&gt;" [-P] [-p]</span></code>
+                  <span class="cmd-gloss">Append - open item</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">fix</span> <span class="c-flag">["&lt;msg&gt;"] [-P] [-p]</span></code>
+                  <span class="cmd-gloss">Resolve - in place as +</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">project</span> <span class="c-flag">[&lt;name&gt;|--rename|--list]</span></code>
+                  <span class="cmd-gloss">Switch, list, or rename project</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">edit</span></code>
+                  <span class="cmd-gloss">Open plan.txt in $EDITOR</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cmd-bank">
+              <p class="cmd-bank-head">BANK 02 · INSPECT &amp; EXPORT</p>
+              <ul class="cmd-list">
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">status</span> <span class="c-flag">[--json]</span></code>
+                  <span class="cmd-gloss">Active project &amp; open - count</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">log</span> <span class="c-flag">--days &lt;N&gt; [-P] [--json]</span></code>
+                  <span class="cmd-gloss">Filter recent date blocks</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">rss</span> <span class="c-flag">--link &lt;url&gt; [-o file]</span></code>
+                  <span class="cmd-gloss">Export RSS 2.0 XML feed</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">show</span> <span class="c-flag">[--json]</span></code>
+                  <span class="cmd-gloss">Print raw plan.txt or JSON AST</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cmd-bank">
+              <p class="cmd-bank-head">BANK 03 · SETUP, SYNC &amp; SERVE</p>
+              <ul class="cmd-list">
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">init</span> <span class="c-flag">--plan-path &lt;f&gt; --yes</span></code>
+                  <span class="cmd-gloss">Write config.toml &amp; scaffold file</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">push</span> <span class="c-flag">[-m "&lt;msg&gt;"]</span></code>
+                  <span class="cmd-gloss">Git add, commit &amp; push plan.txt</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">serve</span> <span class="c-flag">--source &lt;url|path|.plans/&gt;</span></code>
+                  <span class="cmd-gloss">Read-only PQ-SSH TUI/raw daemon</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Live .plan Directory (Finger Ring) -->
+      <section id="directory">
+        <div class="sec-rule">// 05 · LIVE .PLAN DIRECTORY (FINGER RING)</div>
+        <h2>Builders publishing over SSH.</h2>
+        <p class="section-desc">
+          An opt-in Finger Ring of public <code>dotplan serve</code> nodes—solo builders and <code>.plans/</code> teams alike. Zero binary telemetry; stats above come strictly from public GitHub Releases and <code>/directory.json</code>.
+        </p>
+
+        <div class="dir-shell panel-frame">
           <div class="dir-bar">
             <span class="dir-bar-id">FINGER RING // {nodeCount} ACTIVE {nodeCount === 1 ? 'NODE' : 'NODES'}</span>
-            <span>PUBLIC READ-ONLY SSH</span>
+            <span>PUBLIC READ-ONLY PQ-SSH</span>
           </div>
 
           <ul class="dir-list">
@@ -455,25 +687,39 @@ dotplan status</pre>
       </section>
     </main>
 
-    <!-- 6. Footer links -->
+    <!-- 7. Footer & Hardware CRT Phosphor Controls -->
     <footer>
       <div class="footer-inner">
-        <span>EOF · dotplan · MIT LICENSE</span>
+        <span>EOF · dotplan v0.3.0 · MIT LICENSE</span>
         <div class="footer-links">
           <a href={REPO_URL} target="_blank" rel="noreferrer">github ↗</a>
           <a href="/format.txt">plan.txt spec</a>
           <a href="/llms.txt">/llms.txt</a>
           <a href="/directory.json">/directory.json</a>
           <a href={LIVE_PLAN_URL} target="_blank" rel="noreferrer">bytescience.org/plan.txt ↗</a>
-          <button type="button" class="crt-toggle" id="crt-toggle">CRT: ON</button>
+        </div>
+        <div class="footer-hw-controls" role="group" aria-label="Display controls">
+          <div class="phosphor-switch" role="group" aria-label="CRT phosphor">
+            <span class="phosphor-label">CRT:</span>
+            <button type="button" class="phosphor-btn" data-phosphor-set="amber" aria-pressed="true">
+              <span class="ph-led" style="--led:#f5b951" aria-hidden="true"></span>P3·AMBER
+            </button>
+            <button type="button" class="phosphor-btn" data-phosphor-set="green" aria-pressed="false">
+              <span class="ph-led" style="--led:#63f28c" aria-hidden="true"></span>P1·GREEN
+            </button>
+            <button type="button" class="phosphor-btn" data-phosphor-set="ice" aria-pressed="false">
+              <span class="ph-led" style="--led:#6ae4f5" aria-hidden="true"></span>P4·ICE
+            </button>
+          </div>
+          <button type="button" class="crt-toggle" id="crt-toggle" aria-pressed="true">SCAN: ON</button>
         </div>
       </div>
     </footer>
   </div>
 
   <script is:inline>
-    // Resolve /llms.txt and /install.sh to the live deployed origin
-    if (window.location.origin && window.location.origin.startsWith('http')) {
+    // Resolve /llms.txt to the live deployed origin when hosted on dotplan.sh or previews
+    if (window.location.origin && window.location.origin.startsWith('http') && !window.location.hostname.startsWith('127.0.0.1') && window.location.hostname !== 'localhost') {
       document.querySelectorAll('[data-origin-url]').forEach((el) => {
         const path = el.getAttribute('data-origin-url');
         if (path) el.textContent = window.location.origin + path;
@@ -491,27 +737,74 @@ dotplan status</pre>
         });
         if (mode === 'raw') {
           sshCmd.textContent = 'ssh -T plan.bytescience.org';
-          sshHint.innerHTML = 'Streams verbatim <code>plan.txt</code> bytes to stdout and exits <code>0</code> — pipe-friendly for scripts.';
+          sshHint.innerHTML = 'Streams verbatim <code>plan.txt</code> bytes to stdout and exits <code>0</code> — pipe-friendly for scripts and agents.';
         } else {
           sshCmd.textContent = 'ssh justin@plan.bytescience.org';
-          sshHint.innerHTML = 'Connects to a live read-only <code>russh</code> server on port 22 — no password required. Press <code>q</code> to quit.';
+          sshHint.innerHTML = 'Connects to a live read-only <code>russh 0.66</code> server (<code>mlkem768x25519-sha256</code> PQ-SSH) on port 22 — no password required. Press <code>q</code> to quit.';
         }
       });
     });
 
-    // Workflow preview toggle (SSH TUI vs raw plan.txt)
-    const previewTui = document.getElementById('preview-tui');
-    const previewRaw = document.getElementById('preview-raw');
-    const previewFooter = document.getElementById('preview-tui-footer');
+    // Hero 3-pill quick install toggle
+    const installCommands = {
+      brew: 'brew install iJustinCabral/tap/dotplan',
+      cargo: 'cargo install dotplan',
+      curl: 'curl -fsSL https://dotplan.sh/install.sh | sh',
+    };
+    const heroInstallCmd = document.getElementById('hero-install-cmd');
+    document.querySelectorAll('[data-install-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-install-mode');
+        document.querySelectorAll('[data-install-mode]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        if (heroInstallCmd && mode && installCommands[mode]) {
+          heroInstallCmd.textContent = installCommands[mode];
+        }
+      });
+    });
+
+    // Workflow 3-way Read preview toggle (SSH TUI | PLAN.TXT | TEAM .PLANS/)
+    const previewPanels = {
+      tui: document.getElementById('preview-tui'),
+      raw: document.getElementById('preview-raw'),
+      team: document.getElementById('preview-team'),
+    };
+    const previewFooters = {
+      tui: ['j/k ↑/↓ · / search · ? help · r refresh · q quit', '[PQ-SSH · ALL]'],
+      raw: ['$ ssh -T plan.bytescience.org | head -n 20', '[EXIT 0 · UTF-8]'],
+      team: ['$ ssh team@host  (or ssh alice@host)', '[MULTI-USER · .PLANS/]'],
+    };
+    const footerLeft = document.getElementById('preview-footer-left');
+    const footerRight = document.getElementById('preview-footer-right');
     document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const isRaw = btn.getAttribute('data-preview-mode') === 'raw';
+        const mode = btn.getAttribute('data-preview-mode') || 'tui';
         document.querySelectorAll('[data-preview-mode]').forEach((b) => {
           b.setAttribute('aria-pressed', String(b === btn));
         });
-        previewTui.hidden = isRaw;
-        previewFooter.style.display = isRaw ? 'none' : 'flex';
-        previewRaw.hidden = !isRaw;
+        Object.entries(previewPanels).forEach(([k, el]) => {
+          if (el) el.hidden = k !== mode;
+        });
+        if (footerLeft && footerRight && previewFooters[mode]) {
+          footerLeft.textContent = previewFooters[mode][0];
+          footerRight.textContent = previewFooters[mode][1];
+        }
+      });
+    });
+
+    // Command reference layout toggle (ASCII CARD | 3-BANK GRID)
+    const refCard = document.getElementById('ref-view-card');
+    const refGrid = document.getElementById('ref-view-grid');
+    document.querySelectorAll('[data-ref-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-ref-mode');
+        document.querySelectorAll('[data-ref-mode]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        const isGrid = mode === 'grid';
+        if (refCard) refCard.hidden = isGrid;
+        if (refGrid) refGrid.hidden = !isGrid;
       });
     });
 
@@ -547,12 +840,48 @@ dotplan status</pre>
       });
     });
 
-    // Subtle CRT scanline toggle
+    // Hardware CRT Phosphor Switcher (P3·AMBER | P1·GREEN | P4·ICE)
+    const themeColors = { amber: '#07090b', green: '#060a07', ice: '#06090d' };
+    const phosphorBtns = document.querySelectorAll('[data-phosphor-set]');
+    const syncPhosphorUI = (mode) => {
+      phosphorBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-phosphor-set') === mode));
+      });
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && themeColors[mode]) meta.setAttribute('content', themeColors[mode]);
+    };
+    const currentPhosphor = document.documentElement.dataset.phosphor || 'amber';
+    syncPhosphorUI(currentPhosphor);
+    phosphorBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-phosphor-set');
+        if (!mode) return;
+        document.documentElement.dataset.phosphor = mode;
+        try { localStorage.setItem('dotplan_phosphor', mode); } catch {}
+        syncPhosphorUI(mode);
+      });
+    });
+
+    // CRT Scanline + Vignette Toggle
     const crtToggle = document.getElementById('crt-toggle');
+    const syncCrtUI = () => {
+      if (!crtToggle) return;
+      const isOff = document.documentElement.dataset.crt === 'off';
+      crtToggle.textContent = isOff ? 'SCAN: OFF' : 'SCAN: ON';
+      crtToggle.setAttribute('aria-pressed', String(!isOff));
+    };
+    syncCrtUI();
     if (crtToggle) {
       crtToggle.addEventListener('click', () => {
-        const off = document.body.classList.toggle('crt-off');
-        crtToggle.textContent = off ? 'CRT: OFF' : 'CRT: ON';
+        const nextOff = document.documentElement.dataset.crt !== 'off';
+        if (nextOff) {
+          document.documentElement.dataset.crt = 'off';
+          try { localStorage.setItem('dotplan_crt', 'off'); } catch {}
+        } else {
+          delete document.documentElement.dataset.crt;
+          try { localStorage.removeItem('dotplan_crt'); } catch {}
+        }
+        syncCrtUI();
       });
     }
 

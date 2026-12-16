@@ -5,18 +5,35 @@ interface Props {
 }
 
 const {
-  title = 'dotplan — Plain-text .plan CLI & read-only SSH server',
-  description = 'A single-binary Rust CLI and read-only SSH server for Carmack-style plain-text .plan files. Plain text in Git, zero database, readable over SSH.',
+  title = 'dotplan — Plain-text .plan CLI & read-only PQ-SSH server',
+  description = 'A single-binary Rust CLI and post-quantum read-only SSH server for Carmack-style plain-text .plan files and .plans/ teams. Plain text in Git, zero database.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-phosphor="amber">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#080a0c" />
+    <meta name="theme-color" content="#07090b" />
+    <script is:inline>
+      (() => {
+        try {
+          const p = localStorage.getItem('dotplan_phosphor');
+          if (p === 'amber' || p === 'green' || p === 'ice') {
+            document.documentElement.dataset.phosphor = p;
+            const colors = { amber: '#07090b', green: '#060a07', ice: '#06090d' };
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', colors[p]);
+          }
+          const crt = localStorage.getItem('dotplan_crt');
+          if (crt === 'off') {
+            document.documentElement.dataset.crt = 'off';
+          }
+        } catch {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +48,7 @@ const {
     <meta property="og:url" content="https://dotplan.sh/" />
     <meta property="og:type" content="website" />
   </head>
-  <body class="crt-subtle">
+  <body>
     <slot />
   </body>
 </html>
