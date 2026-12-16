@@ -309,8 +309,12 @@ Plan:
             hidden
           >
             <div class="step-block">
-              <p class="step-title">01 / Binary install (auto-detects OS/arch + SHA256 verify)</p>
+              <p class="step-title">01 / Install via Homebrew or one-line shell script (SHA256 verified)</p>
               <div class="code-card">
+                <pre id="human-brew-cmd">brew install iJustinCabral/tap/dotplan</pre>
+                <button type="button" class="copy-btn" data-copy-target="human-brew-cmd">[ Copy ]</button>
+              </div>
+              <div class="code-card" style="margin-top: 8px;">
                 <pre id="human-install-cmd">curl -fsSL https://dotplan.sh/install.sh | sh</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-install-cmd">[ Copy ]</button>
               </div>

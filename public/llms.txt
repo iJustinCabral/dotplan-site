@@ -18,13 +18,19 @@ Binary: single-binary Rust CLI + read-only SSH `.plan` server (zero C runtime de
 
 ## 1. Install the Binary
 
-Option A — One-line installer (auto-detects Linux/macOS + x86_64/arm64, verifies SHA256):
+Option A — Homebrew (macOS & Linux):
+
+```sh
+brew install iJustinCabral/tap/dotplan
+```
+
+Option B — One-line installer (auto-detects Linux/macOS + x86_64/arm64, verifies SHA256):
 
 ```sh
 curl -fsSL https://dotplan.sh/install.sh | sh
 ```
 
-Option B — Direct GitHub Release download (Linux x86_64/aarch64, macOS arm64/x86_64):
+Option C — Direct GitHub Release download (Linux x86_64/aarch64, macOS arm64/x86_64):
 
 ```sh
 # Targets: dotplan-linux-x86_64 | dotplan-linux-aarch64 | dotplan-macos-aarch64 | dotplan-macos-x86_64
@@ -33,7 +39,7 @@ curl -fsSL https://github.com/iJustinCabral/dotplan/releases/latest/download/dot
 chmod +x "$HOME/.local/bin/dotplan"
 ```
 
-Option C — Build from source with Cargo:
+Option D — Build from source with Cargo:
 
 ```sh
 cargo install --git https://github.com/iJustinCabral/dotplan
