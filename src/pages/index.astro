@@ -96,8 +96,7 @@ const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
         <div class="sec-rule">// 01 · SIDE-BY-SIDE WORKFLOW</div>
         <h2>Write locally, read from any terminal.</h2>
         <p class="section-desc">
-          Author entries in plain text with <code>dotplan</code>, push straight to your site's Git repo, and let
-          <code>dotplan serve</code> poll and stream it live over SSH.
+          Author entries in plain text with <code>dotplan</code>—blocks auto-sort completed (<code>*</code>), resolved (<code>+</code>), then open (<code>-</code>), support multiple projects in one file, and sync to SSH via <code>ETag</code> polling.
         </p>
 
         <div class="ascii-flow" aria-hidden="true">
@@ -105,7 +104,7 @@ const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
           <span class="f-arrow">──▶</span>
           <span class="f-node">[ public/plan.txt in git ]</span>
           <span class="f-arrow">──▶</span>
-          <span class="f-node">[ https poll (60s) ]</span>
+          <span class="f-node">[ https etag poll ]</span>
           <span class="f-arrow">──▶</span>
           <span class="f-node">[ ssh :22 tui / raw ]</span>
         </div>
@@ -118,19 +117,21 @@ const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
             </div>
             <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped Rust SSH server" -p
 <span class="t-green">*</span> Shipped Rust SSH server
-<span class="t-muted">Pushed (plan: update 2026-12-15)</span>
-
-<span class="t-green">$</span> dotplan todo "Test local whisper.cpp latency"
-<span class="t-amber">-</span> Test local whisper.cpp latency
+<span class="t-muted">Pushed (plan: update 2026-12-16)</span>
 
 <span class="t-green">$</span> dotplan fix
 <span class="t-muted">? Select open item to resolve:</span>
-<span class="t-cyan">&gt; [2026-12-15] Wire /plan.txt into TTY0</span>
+<span class="t-cyan">&gt; [2026-12-16 · dotplan] Wire /plan.txt into TTY0</span>
 <span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22
 
-<span class="t-green">$</span> dotplan project "Bench Computer v1 (Pi 5)" -p
-<span class="t-bold">Project:</span> Bench Computer v1 (Pi 5)
-<span class="t-muted">Pushed (plan: update 2026-12-15)</span></pre>
+<span class="t-green">$</span> dotplan project
+<span class="t-muted">? Select active project (or create / rename):</span>
+<span class="t-cyan">&gt; dotplan (active)</span>
+<span class="t-dim">  Bench Computer v1 (Pi 5)</span>
+<span class="t-dim">  + New project... / Rename a project...</span>
+
+<span class="t-green">$</span> dotplan status
+<span class="t-bold">Project:</span> dotplan  <span class="t-dim">·</span>  <span class="t-bold">Open (- ):</span> 1</pre>
           </div>
 
           <div class="term-card">
@@ -156,26 +157,34 @@ const LIVE_PLAN_URL = 'https://bytescience.org/plan.txt';
               </div>
             </div>
 
-            <pre class="term-body" id="preview-tui"><span class="t-cyan">dotplan</span> <span class="t-dim">· Bench Computer v1 (Pi 5) · updated 2026-12-15</span>
+            <pre class="term-body" id="preview-tui"><span class="t-cyan">dotplan</span> <span class="t-dim">· dotplan · updated 2026-12-16</span>
 <span class="t-bold">Login:</span> justin                   <span class="t-bold">Name:</span> Justin (Byte Science)
-<span class="t-bold">Project:</span> Bench Computer v1 (Pi 5)
-<span class="t-bold">Updated:</span> 2026-12-15
+<span class="t-bold">Project:</span> dotplan
+<span class="t-bold">Updated:</span> 2026-12-16
 
 <span class="t-cyan">Plan:</span>
-<span class="t-cyan">[2026-12-15]</span>
+<span class="t-cyan">[2026-12-16]</span>
+<span class="t-dim">#</span> <span class="t-proj">dotplan</span>
 <span class="t-green">*</span> Shipped Rust SSH server
-<span class="t-amber">-</span> Test local whisper.cpp latency
-<span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22</pre>
+<span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22
+<span class="t-amber">-</span> Add multi-user .plans/ directory mode
+
+<span class="t-dim">#</span> <span class="t-proj">Bench Computer v1 (Pi 5)</span>
+<span class="t-amber">-</span> Flash Pi OS and test local whisper.cpp latency</pre>
 
             <pre class="term-body" id="preview-raw" hidden>Login: justin                   Name: Justin (Byte Science)
-Project: Bench Computer v1 (Pi 5)
-Updated: 2026-12-15
+Project: dotplan
+Updated: 2026-12-16
 
 Plan:
-[2026-12-15]
+[2026-12-16]
+# dotplan
 * Shipped Rust SSH server
-- Test local whisper.cpp latency
-+ Wire /plan.txt into TTY0 — live on port 22</pre>
++ Wire /plan.txt into TTY0 — live on port 22
+- Add multi-user .plans/ directory mode
+
+# Bench Computer v1 (Pi 5)
+- Flash Pi OS and test local whisper.cpp latency</pre>
 
             <div class="term-footer" id="preview-tui-footer">
               <span>j/k ↑/↓ · / search · ? help · r refresh · q quit</span>
@@ -269,10 +278,11 @@ Plan:
             </div>
 
             <div class="step-block">
-              <p class="step-title">02 / Initialize plan.txt &amp; push your first entry</p>
+              <p class="step-title">02 / Initialize plan.txt, check status &amp; push your first entry</p>
               <div class="code-card">
                 <pre id="human-quickstart-cmd">dotplan init --plan-path ./public/plan.txt --login alice --name "Alice" --yes
-dotplan done "Bootstrapped dotplan" -p</pre>
+dotplan done "Bootstrapped dotplan" -p
+dotplan status</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-quickstart-cmd">[ Copy ]</button>
               </div>
             </div>
@@ -304,7 +314,7 @@ dotplan done "Bootstrapped dotplan" -p</pre>
 └──────────────┘</pre>
             <h3>Plain text in Git</h3>
             <p>
-              <code>plan.txt</code> is the sole source of truth. No SQLite, no sidecars—hand-editing in Vim or VS Code never breaks the parser.
+              <code>plan.txt</code> is the sole source of truth—auto-sorted (<code>*</code> → <code>+</code> → <code>-</code>), optional multi-project <code># Headings</code>, and hand-editing never breaks the parser.
             </p>
           </article>
 
@@ -317,7 +327,7 @@ dotplan done "Bootstrapped dotplan" -p</pre>
           └─▶ serve (russh+tui)</pre>
             <h3>Single Rust binary</h3>
             <p>
-              Zero C dependencies (<code>russh</code> + <code>rustls</code> + <code>ratatui</code>). One binary handles both authoring and public SSH hosting.
+              Zero C dependencies (<code>russh</code> + <code>rustls</code> + <code>ratatui</code>). One binary handles local CLI workflows plus an interactive SSH TUI with <code>/</code> search and <code>?</code> help.
             </p>
           </article>
 
@@ -329,7 +339,7 @@ dotplan done "Bootstrapped dotplan" -p</pre>
             <pre class="arch-diagram" aria-hidden="true">https ──▶ [ ~8MB RAM ] ──▶ :22</pre>
             <h3>Stateless 512 MB VPS hosting</h3>
             <p>
-              Polls your public <code>/plan.txt</code> into memory, caps idle sessions and concurrent connections, and runs unprivileged under <code>systemd</code>.
+              Uses conditional <code>ETag</code> polling (<code>304 Not Modified</code>), logs its SHA256 host-key fingerprint on boot, and runs unprivileged under <code>systemd</code>.
             </p>
           </article>
         </div>
