@@ -39,10 +39,10 @@ curl -fsSL https://github.com/iJustinCabral/dotplan/releases/latest/download/dot
 chmod +x "$HOME/.local/bin/dotplan"
 ```
 
-Option D — Build from source with Cargo:
+Option D — Install via Cargo (crates.io):
 
 ```sh
-cargo install --git https://github.com/iJustinCabral/dotplan
+cargo install dotplan
 ```
 
 ## 2. Configure Non-Interactively
