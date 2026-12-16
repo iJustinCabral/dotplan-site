@@ -39,16 +39,37 @@ Date Section Rules
 - Otherwise, a new `[YYYY-MM-DD]` header is inserted directly below `Plan:`
   with a single blank line separating it from the previous date block.
 
-Entry Prefixes
---------------
+Entry Prefixes & Ordering
+-------------------------
 
   *   Completed (`dotplan done "<message>"`)
-  -   Open / broken / next-up (`dotplan todo "<message>"`)
   +   Resolved (`dotplan fix ["<message>"]`)
+  -   Open / broken / next-up (`dotplan todo "<message>"`)
+
+Within each modified date or project block, entries are stably sorted in
+the order `* ` (completed), `+ ` (resolved), then `- ` (unfinished).
 
 When `dotplan fix` resolves an existing `- ` entry, it replaces that line in
-place with `+ ` so open items are never duplicated. Standalone fixes append
-`+ <message>` under today's date.
+place with `+ ` and bubbles it up into the `+ ` group above remaining `- `
+items. Standalone fixes append `+ <message>` under today's date.
+
+Multi-Project Subsections (Optional)
+------------------------------------
+
+Solo plans write entries directly below `[YYYY-MM-DD]`. When tracking more
+than one project inside a single `plan.txt`, entries are grouped under
+`# <Project Name>` headings within each date block:
+
+[2026-12-16]
+# dotplan
+* Added automatic entry sorting
+- Tag v0.2.0 release
+
+# Bench Computer v1
+- Flash Pi OS onto 16GB Pi 5
+
+Use `dotplan project` interactively (or `--rename` / `--from` / `--list`) to
+switch, create, or rename projects across the file.
 
 Programmatic Inspection
 -----------------------
