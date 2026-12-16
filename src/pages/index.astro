@@ -54,7 +54,7 @@ const nodeCount = directory.length;
       <a href="/" class="brand">
         <span class="brand-sigil">&gt;<span style="color: var(--cyan)">.</span></span>
         <span>dotplan</span>
-        <span class="brand-tag">v0.2</span>
+        <span class="brand-tag">v0.3</span>
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#workflow" class="hide-sm">workflow</a>
@@ -72,7 +72,7 @@ const nodeCount = directory.length;
         <span>DOWNLOADS: <span class="tel-val" id="stat-downloads">{initialDownloads ?? '—'}</span></span>
         <span>STARS: <span class="tel-val" id="stat-stars">{initialStars ?? '—'}</span></span>
       </div>
-      <span>HOST: <span class="tel-val">plan.bytescience.org · ~8MB RAM</span></span>
+      <span>HOST: <span class="tel-val">plan.bytescience.org · PQ-SSH · ~8MB RAM</span></span>
     </div>
 
     <main>
@@ -158,8 +158,8 @@ const nodeCount = directory.length;
               <span class="bar-id">TTY0 // WRITE</span>
               <span>local shell</span>
             </div>
-            <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped Rust SSH server" -p
-<span class="t-green">*</span> Shipped Rust SSH server
+            <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped PQ SSH + multi-user mode" -p
+<span class="t-green">*</span> Shipped PQ SSH + multi-user mode
 <span class="t-muted">Pushed (plan: update 2026-12-16)</span>
 
 <span class="t-green">$</span> dotplan fix
@@ -167,14 +167,11 @@ const nodeCount = directory.length;
 <span class="t-cyan">&gt; [2026-12-16 · dotplan] Wire /plan.txt into TTY0</span>
 <span class="t-magenta">+</span> Wire /plan.txt into TTY0 — live on port 22
 
-<span class="t-green">$</span> dotplan project
-<span class="t-muted">? Select active project (or create / rename):</span>
-<span class="t-cyan">&gt; dotplan (active)</span>
-<span class="t-dim">  Bench Computer v1 (Pi 5)</span>
-<span class="t-dim">  + New project... / Rename a project...</span>
+<span class="t-green">$</span> dotplan log --days 7
+<span class="t-cyan">[2026-12-16]</span> <span class="t-dim"># dotplan · 3 entries</span>
 
-<span class="t-green">$</span> dotplan status
-<span class="t-bold">Project:</span> dotplan  <span class="t-dim">·</span>  <span class="t-bold">Open (- ):</span> 1</pre>
+<span class="t-green">$</span> dotplan rss --link https://bytescience.org/plan.txt -o public/plan.xml
+<span class="t-muted">Wrote RSS feed to public/plan.xml</span></pre>
           </div>
 
           <div class="term-card">
@@ -374,19 +371,19 @@ dotplan status</pre>
           └─▶ serve (russh+tui)</pre>
             <h3>Single Rust binary</h3>
             <p>
-              Zero C dependencies (<code>russh</code> + <code>rustls</code> + <code>ratatui</code>). One binary handles local CLI workflows plus an interactive SSH TUI with <code>/</code> search and <code>?</code> help.
+              Zero C dependencies (<code>russh</code> + <code>mlkem768x25519</code> PQ KEX + <code>ratatui</code>). Local CLI with <code>log</code> &amp; <code>rss</code> export plus an interactive SSH TUI with <code>/</code> search.
             </p>
           </article>
 
           <article class="arch-card">
             <div class="arch-head">
               <span>[03]</span>
-              <span>TINY FOOTPRINT</span>
+              <span>SOLO OR MULTI-USER</span>
             </div>
-            <pre class="arch-diagram" aria-hidden="true">https ──▶ [ ~8MB RAM ] ──▶ :22</pre>
+            <pre class="arch-diagram" aria-hidden="true">https / .plans/ ──▶ [ ~8MB RAM ] ──▶ :22</pre>
             <h3>Stateless 512 MB VPS hosting</h3>
             <p>
-              Uses conditional <code>ETag</code> polling (<code>304 Not Modified</code>), logs its SHA256 host-key fingerprint on boot, and runs unprivileged under <code>systemd</code>.
+              Serve one <code>plan.txt</code> or a whole <code>.plans/</code> team directory (<code>ssh alice@host</code> + merged team view) with conditional <code>ETag</code> polling under <code>systemd</code>.
             </p>
           </article>
         </div>

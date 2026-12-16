@@ -1,0 +1,100 @@
+name: Sync Site on dotplan Release
+
+on:
+  repository_dispatch:
+    types: [dotplan-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "dotplan release tag (e.g. v0.3.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare-release-pr:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Determine release version
+        id: ver
+        run: |
+          RAW="${{ github.event.client_payload.version || github.event.inputs.version }}"
+          CLEAN="${RAW#v}"
+          MINOR=$(echo "$CLEAN" | awk -F. '{print "v"$1"."$2}')
+          echo "tag=v${CLEAN}" >> "$GITHUB_OUTPUT"
+          echo "version=${CLEAN}" >> "$GITHUB_OUTPUT"
+          echo "minor=${MINOR}" >> "$GITHUB_OUTPUT"
+
+      - name: Update version badge in index.astro
+        run: |
+          sed -i -E "s|<span class=\"brand-tag\">v[0-9]+\.[0-9]+</span>|<span class=\"brand-tag\">${{ steps.ver.outputs.minor }}</span>|" src/pages/index.astro
+
+      - name: Install dependencies and build site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Capture desktop & mobile preview screenshots
+        run: |
+          npx --yes playwright@1 install chromium
+          node scripts/capture-previews.mjs
+
+      - name: Upload preview screenshots artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ steps.ver.outputs.tag }}
+          path: previews/*.png
+
+      - name: Fetch release notes from dotplan
+        id: notes
+        run: |
+          BODY=$(curl -fsSL "https://api.github.com/repos/iJustinCabral/dotplan/releases/tags/${{ steps.ver.outputs.tag }}" \
+            | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.body || 'See GitHub Release for details.');")
+          {
+            echo "body<<EOF"
+            echo "$BODY"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open Pull Request for human review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="release/${{ steps.ver.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src/pages/index.astro
+          if git diff --cached --quiet; then
+            echo "No site diff to open PR for."
+            exit 0
+          fi
+          git commit -m "chore: sync dotplan.sh for ${{ steps.ver.outputs.tag }}"
+          git push -f origin "$BRANCH"
+
+          PR_BODY="Automated release sync triggered by \`dotplan ${{ steps.ver.outputs.tag }}\`.
+
+          ### Review Checklist
+          - [ ] Download desktop & mobile preview screenshots from the workflow run artifacts (\`preview-${{ steps.ver.outputs.tag }}\`)
+          - [ ] Verify \`src/pages/index.astro\`, \`public/llms.txt\`, and \`public/format.txt\` reflect all new features
+          - [ ] Merge to deploy to https://dotplan.sh
+
+          ### Upstream Release Notes
+          ${{ steps.notes.body }}"
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Sync dotplan.sh for ${{ steps.ver.outputs.tag }}" \
+            --body "$PR_BODY" \
+            || gh pr edit "$BRANCH" --body "$PR_BODY"
