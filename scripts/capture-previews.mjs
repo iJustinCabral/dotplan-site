@@ -59,11 +59,11 @@ async function captureWithPlaywright(playwright) {
     }));
     await desktop.screenshot({ path: path.join(PREVIEWS_DIR, 'desktop.png'), fullPage: true });
 
-    // Interactive check: switch to P1 Green phosphor + TEAM (.PLANS/) preview
-    await desktop.click('[data-preview-mode="team"]');
-    await desktop.click('[data-phosphor-set="green"]');
+    // Interactive check: switch to P3 Amber phosphor + Team Finger Ring showcase tab
+    await desktop.click('[data-showcase-tab="team"]');
+    await desktop.click('[data-phosphor-set="amber"]');
     await desktop.waitForTimeout(150);
-    await desktop.screenshot({ path: path.join(PREVIEWS_DIR, 'desktop-green.png'), fullPage: true });
+    await desktop.screenshot({ path: path.join(PREVIEWS_DIR, 'desktop-amber.png'), fullPage: true });
 
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await mobile.goto(URL, { waitUntil: 'networkidle' });
@@ -179,14 +179,14 @@ async function captureWithChromeCDP(chromePath) {
       await snap(
         1440,
         900,
-        'desktop-green.png',
-        `document.querySelector('[data-preview-mode="team"]')?.click(); document.querySelector('[data-phosphor-set="green"]')?.click();`
+        'desktop-amber.png',
+        `document.querySelector('[data-showcase-tab="team"]')?.click(); document.querySelector('[data-phosphor-set="amber"]')?.click();`
       );
       const mOverflow = await snap(
         390,
         844,
         'mobile.png',
-        `document.querySelector('[data-phosphor-set="amber"]')?.click();`
+        `document.querySelector('[data-phosphor-set="green"]')?.click();`
       );
       return { dOverflow, mOverflow };
     } finally {
@@ -217,7 +217,7 @@ try {
     }
     result = await captureWithChromeCDP(chromePath);
   }
-  console.log('Saved previews/desktop.png, previews/desktop-green.png, and previews/mobile.png');
+  console.log('Saved previews/desktop.png, previews/desktop-amber.png, and previews/mobile.png');
   console.log('Desktop viewport check:', JSON.stringify(result.dOverflow));
   console.log('Mobile viewport check:', JSON.stringify(result.mOverflow));
 } finally {

@@ -5,25 +5,25 @@ interface Props {
 }
 
 const {
-  title = 'dotplan — Plain-text .plan CLI & read-only PQ-SSH server',
-  description = 'A single-binary Rust CLI and post-quantum read-only SSH server for Carmack-style plain-text .plan files and .plans/ teams. Plain text in Git, zero database.',
+  title = 'dotplan — Your terminal todo list & public .plan build log over SSH',
+  description = 'Track what you shipped (*), fixed (+), and what is next (-) in one plain-text file in Git. Built-in MCP server for AI agents and $0 Zero-VPS SSH publishing inspired by John Carmack.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-phosphor="amber">
+<html lang="en" data-phosphor="green">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#07090b" />
+    <meta name="theme-color" content="#040705" />
     <script is:inline>
       (() => {
         try {
           const p = localStorage.getItem('dotplan_phosphor');
-          if (p === 'amber' || p === 'green' || p === 'ice') {
+          if (p === 'green' || p === 'amber' || p === 'ice') {
             document.documentElement.dataset.phosphor = p;
-            const colors = { amber: '#07090b', green: '#060a07', ice: '#06090d' };
+            const colors = { green: '#040705', amber: '#050608', ice: '#04070b' };
             const meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', colors[p]);
           }
@@ -38,7 +38,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
