@@ -131,7 +131,16 @@ Optional flags:
 
 Entries in each modified block are automatically sorted stably: `* ` (done) -> `+ ` (fix) -> `- ` (todo).
 
-## 4. Deploy Read-Only SSH Server on a Linux VPS (systemd)
+## 4. Publish Over SSH ($0 Zero-VPS Hub or Self-Hosted VPS)
+
+### Option A — $0 Zero-VPS Hosting via `plan.dotplan.sh` (Recommended)
+
+As simple as publishing an RSS feed:
+1. Host `plan.txt` at any public HTTPS URL (GitHub Pages, Netlify, Cloudflare Pages, or your personal site).
+2. Add a 6-line entry (`handle`, `name`, `plan_url`, `site`, `tagline`, `ssh: "ssh <handle>@plan.dotplan.sh"`) to `https://github.com/iJustinCabral/dotplan-site/edit/main/public/directory.json` via PR.
+3. Within 60 seconds of merge, `ssh <handle>@plan.dotplan.sh` (and `ssh ring@plan.dotplan.sh`) is live on port 22 with zero VPS required.
+
+### Option B — Self-Host on Your Own Linux VPS (`systemd`)
 
 ```sh
 # 1. Install binary

@@ -54,7 +54,7 @@ const nodeCount = directory.length;
       <a href="/" class="brand">
         <span class="brand-sigil">&gt;<span class="brand-dot">.</span></span>
         <span>dotplan</span>
-        <span class="brand-tag">v0.4.0</span>
+        <span class="brand-tag">v0.4.1</span>
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#workflow" class="hide-sm">workflow</a>
@@ -73,13 +73,13 @@ const nodeCount = directory.length;
         <span>DOWNLOADS: <span class="tel-val" id="stat-downloads">{initialDownloads ?? '—'}</span></span>
         <span>STARS: <span class="tel-val" id="stat-stars">{initialStars ?? '—'}</span></span>
       </div>
-      <span>HOST: <span class="tel-val">plan.bytescience.org · ML-KEM PQ-SSH · ~8MB RAM</span></span>
+      <span>HOST: <span class="tel-val">plan.dotplan.sh · ML-KEM PQ-SSH · ~8MB RAM</span></span>
     </div>
 
     <main>
       <!-- 1. Hero: Framed 1980s BBS ASCII banner + live try-it console + 3-pill quick install -->
       <section class="hero">
-        <pre class="ascii-banner" aria-hidden="true"><span class="a-frame">┌─ </span><span class="a-accent">&gt;. DOTPLAN</span><span class="a-frame"> ─────────────────────── </span><span class="a-meta">UNIX .PLAN OVER PQ-SSH</span><span class="a-frame"> ── </span><span class="a-accent">v0.4.0</span><span class="a-frame"> ┐</span>
+        <pre class="ascii-banner" aria-hidden="true"><span class="a-frame">┌─ </span><span class="a-accent">&gt;. DOTPLAN</span><span class="a-frame"> ─────────────────────── </span><span class="a-meta">UNIX .PLAN OVER PQ-SSH</span><span class="a-frame"> ── </span><span class="a-accent">v0.4.1</span><span class="a-frame"> ┐</span>
 <span class="a-frame">│                                                                      │</span>
 <span class="a-frame">│</span>     ██████╗  ██████╗ ████████╗██████╗ ██╗      █████╗ ███╗   ██╗     <span class="a-frame">│</span>
 <span class="a-frame">│</span>     ██╔══██╗██╔═══██╗╚══██╔══╝██╔══██╗██║     ██╔══██╗████╗  ██║     <span class="a-frame">│</span>
@@ -117,6 +117,14 @@ const nodeCount = directory.length;
                 aria-pressed="false"
               >
                 RAW (-T)
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                data-ssh-mode="ring"
+                aria-pressed="false"
+              >
+                RING
               </button>
             </div>
           </div>
@@ -405,13 +413,14 @@ dotplan d "Bootstrapped dotplan" -p &amp;&amp; dotplan doctor</pre>
             </div>
 
             <div class="step-block">
-              <p class="step-title">03 / Serve solo plan.txt or a multi-user .plans/ team over PQ-SSH</p>
+              <p class="step-title">03 / Publish over SSH ($0 Zero-VPS via plan.dotplan.sh, or self-host)</p>
               <div class="code-card">
-                <pre id="human-serve-cmd"># Solo mode (HTTP(S) URL or local file):
-dotplan serve --listen 0.0.0.0:22 --source https://your-site.com/plan.txt --poll-secs 60
+                <pre id="human-serve-cmd"># Option A — $0 Zero-VPS hosting (as simple as RSS):
+# Host plan.txt anywhere (GitHub Pages / Netlify / site) + add 6 lines to /directory.json via PR.
+# Within 60s, ssh &lt;your-handle&gt;@plan.dotplan.sh goes live on port 22.
 
-# Multi-user team mode (.plans/*.txt directory or manifest .json URL):
-dotplan serve --listen 0.0.0.0:22 --source /var/www/.plans --poll-secs 60</pre>
+# Option B — Self-host on your own domain (solo, .plans/ dir, or directory.json URL):
+dotplan serve --listen 0.0.0.0:22 --source https://your-site.com/plan.txt --poll-secs 60</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-serve-cmd">[ Copy ]</button>
               </div>
             </div>
@@ -523,7 +532,7 @@ dotplan ──┤
 
       <!-- 5. v0.4.0 Command Pocket Reference -->
       <section id="reference">
-        <div class="sec-rule">// 04 · v0.4.0 COMMAND REFERENCE</div>
+        <div class="sec-rule">// 04 · v0.4.1 COMMAND REFERENCE</div>
         <h2>Built for muscle memory. Native MCP included.</h2>
         <p class="section-desc">
           Single-letter aliases (<code>d</code>/<code>t</code>/<code>f</code>/<code>n</code>/<code>p</code>/<code>s</code>/<code>l</code>), instant <code>amend</code>/<code>undo</code>, <code>carry</code>/<code>drop</code>, dynamic shell completions, and a built-in <code>dotplan mcp</code> stdio server.
@@ -531,7 +540,7 @@ dotplan ──┤
 
         <div class="cmd-ref-shell panel-frame">
           <div class="cmd-ref-bar">
-            <span class="cmd-ref-id">REF // POCKET CARD (v0.4.0)</span>
+            <span class="cmd-ref-id">REF // POCKET CARD (v0.4.1)</span>
             <div class="cmd-ref-controls">
               <div class="mode-switch cmd-ref-toggle-hide-sm" role="group" aria-label="Reference layout">
                 <button type="button" class="mode-btn" data-ref-mode="card" aria-pressed="true">ASCII CARD</button>
@@ -542,7 +551,7 @@ dotplan ──┤
           </div>
 
           <div class="pocket-card-wrap" id="ref-view-card">
-            <pre class="pocket-card-body"><code id="pocket-card-raw"><span class="t-dim">┌─ </span><span class="t-cyan">&gt;. DOTPLAN</span><span class="t-dim"> ──────────── </span><span class="t-amber">UNIX POCKET REFERENCE CARD</span><span class="t-dim"> ───────── </span><span class="t-cyan">v0.4.0</span><span class="t-dim"> ┐</span>
+            <pre class="pocket-card-body"><code id="pocket-card-raw"><span class="t-dim">┌─ </span><span class="t-cyan">&gt;. DOTPLAN</span><span class="t-dim"> ──────────── </span><span class="t-amber">UNIX POCKET REFERENCE CARD</span><span class="t-dim"> ───────── </span><span class="t-cyan">v0.4.1</span><span class="t-dim"> ┐</span>
 <span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
 <span class="t-dim">│</span> <span class="t-amber">AUTHORING</span>  <span class="t-muted">(aliases: d/t/f/n/p/s/l · auto-sort * -&gt; + -&gt; - · -p git)</span> <span class="t-dim">│</span>
 <span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
@@ -668,16 +677,17 @@ dotplan ──┤
 
       <!-- 6. Live .plan Directory (Finger Ring) -->
       <section id="directory">
-        <div class="sec-rule">// 05 · LIVE .PLAN DIRECTORY (FINGER RING)</div>
-        <h2>Builders publishing over SSH.</h2>
+        <div class="sec-rule">// 05 · LIVE .PLAN DIRECTORY (ZERO-VPS FINGER RING)</div>
+        <h2>Publish over SSH—no VPS required.</h2>
         <p class="section-desc">
-          An opt-in Finger Ring of public <code>dotplan serve</code> nodes—solo builders and <code>.plans/</code> teams alike. Zero binary telemetry; stats above come strictly from public GitHub Releases and <code>/directory.json</code>.
+          Host a plain-text <code>plan.txt</code> anywhere on the web (GitHub Pages, Netlify, or your own site) and open a 6-line PR to <code>/directory.json</code>.
+          Within 60 seconds, <code>ssh &lt;handle&gt;@plan.dotplan.sh</code> and the live community <code>ssh ring@plan.dotplan.sh</code> feed go online—$0, zero accounts, zero server setup.
         </p>
 
         <div class="dir-shell panel-frame">
           <div class="dir-bar">
             <span class="dir-bar-id">FINGER RING // {nodeCount} ACTIVE {nodeCount === 1 ? 'NODE' : 'NODES'}</span>
-            <span>PUBLIC READ-ONLY PQ-SSH</span>
+            <span>SSH RING@PLAN.DOTPLAN.SH · $0 ZERO-VPS HUB</span>
           </div>
 
           <ul class="dir-list">
@@ -715,7 +725,7 @@ dotplan ──┤
 
           <div class="dir-foot">
             <p class="dir-foot-text">
-              Hosting your own <code>dotplan serve</code>? Add 6 lines to <code>public/directory.json</code> via PR to join.
+              No VPS needed: host <code>plan.txt</code> anywhere and add 6 lines to <code>public/directory.json</code> via PR — <code>ssh you@plan.dotplan.sh</code> goes live in 60s.
             </p>
             <div class="dir-foot-actions">
               <a class="chip-link" href="/directory.json">GET /directory.json →</a>
@@ -736,7 +746,7 @@ dotplan ──┤
     <!-- 7. Footer & Hardware CRT Phosphor Controls -->
     <footer>
       <div class="footer-inner">
-        <span>EOF · dotplan v0.4.0 · MIT LICENSE</span>
+        <span>EOF · dotplan v0.4.1 · MIT LICENSE</span>
         <div class="footer-links">
           <a href={REPO_URL} target="_blank" rel="noreferrer">github ↗</a>
           <a href="/format.txt">plan.txt spec</a>
@@ -784,6 +794,9 @@ dotplan ──┤
         if (mode === 'raw') {
           sshCmd.textContent = 'ssh -T plan.bytescience.org';
           sshHint.innerHTML = 'Streams verbatim <code>plan.txt</code> bytes to stdout and exits <code>0</code> — pipe-friendly for scripts and agents.';
+        } else if (mode === 'ring') {
+          sshCmd.textContent = 'ssh ring@plan.dotplan.sh';
+          sshHint.innerHTML = 'Opens the live community Finger Ring across all builders in <code>/directory.json</code> — press <code>Tab</code> to flip between builders.';
         } else {
           sshCmd.textContent = 'ssh justin@plan.bytescience.org';
           sshHint.innerHTML = 'Connects to a live read-only <code>russh 0.66</code> server (<code>mlkem768x25519-sha256</code> PQ-SSH) on port 22 — no password required. Press <code>q</code> to quit.';
