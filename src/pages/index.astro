@@ -54,7 +54,7 @@ const nodeCount = directory.length;
       <a href="/" class="brand">
         <span class="brand-sigil">&gt;<span class="brand-dot">.</span></span>
         <span>dotplan</span>
-        <span class="brand-tag">v0.3.0</span>
+        <span class="brand-tag">v0.4.0</span>
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#workflow" class="hide-sm">workflow</a>
@@ -79,7 +79,7 @@ const nodeCount = directory.length;
     <main>
       <!-- 1. Hero: Framed 1980s BBS ASCII banner + live try-it console + 3-pill quick install -->
       <section class="hero">
-        <pre class="ascii-banner" aria-hidden="true"><span class="a-frame">┌─ </span><span class="a-accent">&gt;. DOTPLAN</span><span class="a-frame"> ─────────────────────── </span><span class="a-meta">UNIX .PLAN OVER PQ-SSH</span><span class="a-frame"> ── </span><span class="a-accent">v0.3.0</span><span class="a-frame"> ┐</span>
+        <pre class="ascii-banner" aria-hidden="true"><span class="a-frame">┌─ </span><span class="a-accent">&gt;. DOTPLAN</span><span class="a-frame"> ─────────────────────── </span><span class="a-meta">UNIX .PLAN OVER PQ-SSH</span><span class="a-frame"> ── </span><span class="a-accent">v0.4.0</span><span class="a-frame"> ┐</span>
 <span class="a-frame">│                                                                      │</span>
 <span class="a-frame">│</span>     ██████╗  ██████╗ ████████╗██████╗ ██╗      █████╗ ███╗   ██╗     <span class="a-frame">│</span>
 <span class="a-frame">│</span>     ██╔══██╗██╔═══██╗╚══██╔══╝██╔══██╗██║     ██╔══██╗████╗  ██║     <span class="a-frame">│</span>
@@ -88,14 +88,14 @@ const nodeCount = directory.length;
 <span class="a-frame">│</span>     ██████╔╝╚██████╔╝   ██║   ██║     ███████╗██║  ██║██║ ╚████║     <span class="a-frame">│</span>
 <span class="a-frame">│</span>     ╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝     <span class="a-frame">│</span>
 <span class="a-frame">│                                                                      │</span>
-<span class="a-frame">├─ </span><span class="a-meta">TTY0: RUSSH 0.66 · </span><span class="a-accent">MLKEM768X25519-SHA256</span><span class="a-meta"> · </span><span class="a-accent">SOLO / .PLANS/</span><span class="a-meta"> · ~8MB</span><span class="a-frame"> ───┤</span>
+<span class="a-frame">├─ </span><span class="a-meta">TTY0: RUSSH 0.66 · </span><span class="a-accent">MLKEM768X25519-SHA256</span><span class="a-meta"> · </span><span class="a-accent">MCP STDIO</span><span class="a-meta"> · ~8MB</span><span class="a-frame"> ────────┤</span>
 <span class="a-frame">└─ </span><span class="a-meta">READ-ONLY FINGERD FOR THE SSH ERA</span><span class="a-frame"> ───────────── </span><span class="a-meta">NO DB · NO ACCOUNTS</span><span class="a-frame"> ┘</span></pre>
 
         <h1>Your engineering log, plain text in Git, readable over SSH.</h1>
         <p class="hero-sub">
           A modern descendant of UNIX <code>fingerd</code> and John Carmack's <code>.plan</code> file. One zero-C-dependency
-          Rust binary handles local CLI authoring, <code>log</code>/<code>rss</code> export, and a post-quantum read-only SSH server
-          (<code>russh 0.66</code>) for solo files or whole <code>.plans/</code> teams—no database, no accounts, no bloat.
+          Rust binary handles local CLI authoring (with built-in <code>dotplan mcp</code> for AI agents), <code>log</code>/<code>rss</code> export,
+          and a post-quantum read-only SSH server (<code>russh 0.66</code>) for solo files or whole <code>.plans/</code> teams—no database, no accounts, no bloat.
         </p>
 
         <div class="console-frame panel-frame">
@@ -171,23 +171,23 @@ const nodeCount = directory.length;
               <span class="bar-id">TTY0 // WRITE</span>
               <span>local shell</span>
             </div>
-            <pre class="term-body"><span class="t-green">$</span> dotplan done "Shipped v0.3.0 PQ-SSH + .plans/" -p
-<span class="t-green">*</span> Shipped v0.3.0 PQ-SSH + .plans/
+            <pre class="term-body"><span class="t-green">$</span> dotplan d "Shipped v0.4.0 MCP + TUI filters" -p
+<span class="t-green">*</span> Shipped v0.4.0 MCP + TUI filters
 <span class="t-muted">Pushed (plan: update 2026-12-16)</span>
 
-<span class="t-green">$</span> dotplan project --rename "Bench Computer v2"
-<span class="t-muted">Renamed project -&gt; Bench Computer v2</span>
+<span class="t-green">$</span> dotplan amend "Shipped v0.4.0 MCP + TUI filters!"
+<span class="t-green">*</span> Shipped v0.4.0 MCP + TUI filters!
 
-<span class="t-green">$</span> dotplan fix
+<span class="t-green">$</span> dotplan f
 <span class="t-muted">? Select open item to resolve:</span>
 <span class="t-cyan">&gt; [2026-12-16 · dotplan] Wire ETag 304 cache</span>
 <span class="t-magenta">+</span> Wire ETag 304 cache — 0 bytes when idle
 
-<span class="t-green">$</span> dotplan log --days 7 --project dotplan
-<span class="t-cyan">[2026-12-16]</span> <span class="t-dim"># dotplan · 3 entries</span>
+<span class="t-green">$</span> dotplan carry --all
+<span class="t-muted">Carried 1 open item into [2026-12-16]</span>
 
-<span class="t-green">$</span> dotplan rss --link https://site/plan.txt -o plan.xml
-<span class="t-muted">Wrote RSS 2.0 feed to plan.xml</span></pre>
+<span class="t-green">$</span> dotplan doctor
+<span class="t-green">[OK]</span> <span class="t-muted">Config, plan.txt &amp; git remote healthy</span></pre>
             <div class="term-footer">
               <span>auto-sort: * done → + fix → - todo</span>
               <span>[GIT PUSH]</span>
@@ -233,7 +233,7 @@ const nodeCount = directory.length;
 <span class="t-cyan">Plan:</span>
 <span class="t-cyan">[2026-12-16]</span>
 <span class="t-dim">#</span> <span class="t-proj">dotplan</span>
-<span class="t-green">*</span> Shipped v0.3.0 PQ-SSH + .plans/
+<span class="t-green">*</span> Shipped v0.4.0 MCP + TUI filters!
 <span class="t-magenta">+</span> Wire ETag 304 cache — 0 bytes when idle
 <span class="t-amber">-</span> Add Finger Ring node health check script
 
@@ -247,7 +247,7 @@ Updated: 2026-12-16
 Plan:
 [2026-12-16]
 # dotplan
-* Shipped v0.3.0 PQ-SSH + .plans/
+* Shipped v0.4.0 MCP + TUI filters!
 + Wire ETag 304 cache — 0 bytes when idle
 - Add Finger Ring node health check script
 
@@ -274,7 +274,7 @@ Plan:
 <span class="t-magenta">+</span> Wire ETag 304 across manifest poll — 0 bytes when idle</pre>
 
             <div class="term-footer" id="preview-footer">
-              <span id="preview-footer-left">j/k ↑/↓ · / search · ? help · r refresh · q quit</span>
+              <span id="preview-footer-left">j/k · a/o/p filter · / search · ? help · q quit</span>
               <span id="preview-footer-right">[PQ-SSH · ALL]</span>
             </div>
           </div>
@@ -323,18 +323,32 @@ Plan:
             class="tab-panel"
             aria-labelledby="tab-agent"
           >
-            <p class="step-title">One-line prompt for Claude Code, Codex, Cursor, or Antigravity</p>
-            <div class="agent-prompt-box">
-              <p class="agent-prompt-text" id="agent-prompt-cmd">
-                Read <span class="t-cyan" data-origin-url="/llms.txt">https://dotplan.sh/llms.txt</span> and set up dotplan for my project: install the binary, scaffold plan.txt, and walk me through deploying dotplan serve.
-              </p>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy-target="agent-prompt-cmd"
-              >
-                [ Copy ]
-              </button>
+            <div class="step-block">
+              <p class="step-title">01 / One-line prompt for Claude Code, Codex, Cursor, or Antigravity</p>
+              <div class="agent-prompt-box">
+                <p class="agent-prompt-text" id="agent-prompt-cmd">
+                  Read <span class="t-cyan" data-origin-url="/llms.txt">https://dotplan.sh/llms.txt</span> and set up dotplan for my project: install the binary, scaffold plan.txt, and walk me through deploying dotplan serve.
+                </p>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy-target="agent-prompt-cmd"
+                >
+                  [ Copy ]
+                </button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <p class="step-title">02 / Connect natively via built-in stdio MCP server (v0.4.0)</p>
+              <div class="code-card">
+                <pre id="agent-mcp-cmd">&#123;
+  "mcpServers": &#123;
+    "dotplan": &#123; "command": "dotplan", "args": ["mcp"] &#125;
+  &#125;
+&#125;</pre>
+                <button type="button" class="copy-btn" data-copy-target="agent-mcp-cmd">[ Copy ]</button>
+              </div>
             </div>
 
             <div class="inline-links">
@@ -353,13 +367,13 @@ Plan:
             hidden
           >
             <div class="step-block">
-              <p class="step-title">01 / Install via Homebrew, Cargo (crates.io), or SHA256-verified shell script</p>
+              <p class="step-title">01 / Install via Homebrew, Cargo / binstall, or SHA256-verified shell script</p>
               <div class="code-card">
                 <pre id="human-brew-cmd">brew install iJustinCabral/tap/dotplan</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-brew-cmd">[ Copy ]</button>
               </div>
               <div class="code-card">
-                <pre id="human-cargo-cmd">cargo install dotplan</pre>
+                <pre id="human-cargo-cmd">cargo binstall dotplan   # or: cargo install dotplan</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-cargo-cmd">[ Copy ]</button>
               </div>
               <div class="code-card">
@@ -373,11 +387,11 @@ Plan:
             </div>
 
             <div class="step-block">
-              <p class="step-title">02 / Initialize plan.txt, log entries &amp; export RSS</p>
+              <p class="step-title">02 / Initialize plan.txt, enable dynamic completions &amp; check doctor</p>
               <div class="code-card">
                 <pre id="human-quickstart-cmd">dotplan init --plan-path ./public/plan.txt --login alice --name "Alice" --yes
-dotplan done "Bootstrapped dotplan" -p
-dotplan log --days 7 &amp;&amp; dotplan rss --link https://your-site.com/plan.txt -o ./public/plan.xml</pre>
+eval "$(dotplan completions zsh)"
+dotplan d "Bootstrapped dotplan" -p &amp;&amp; dotplan doctor</pre>
                 <button type="button" class="copy-btn" data-copy-target="human-quickstart-cmd">[ Copy ]</button>
               </div>
             </div>
@@ -499,17 +513,17 @@ dotplan ──┤
         </div>
       </section>
 
-      <!-- 5. v0.3.0 Command Pocket Reference -->
+      <!-- 5. v0.4.0 Command Pocket Reference -->
       <section id="reference">
-        <div class="sec-rule">// 04 · v0.3.0 COMMAND REFERENCE</div>
-        <h2>Twelve verbs. Zero interactive traps.</h2>
+        <div class="sec-rule">// 04 · v0.4.0 COMMAND REFERENCE</div>
+        <h2>Built for muscle memory. Native MCP included.</h2>
         <p class="section-desc">
-          Every subcommand runs cleanly in scripts and AI coding agents—inspect state with <code>--json</code>, export recent logs or RSS, or serve a whole team from one binary.
+          Single-letter aliases (<code>d</code>/<code>t</code>/<code>f</code>/<code>n</code>/<code>p</code>/<code>s</code>/<code>l</code>), instant <code>amend</code>/<code>undo</code>, <code>carry</code>/<code>drop</code>, dynamic shell completions, and a built-in <code>dotplan mcp</code> stdio server.
         </p>
 
         <div class="cmd-ref-shell panel-frame">
           <div class="cmd-ref-bar">
-            <span class="cmd-ref-id">REF // POCKET CARD (v0.3.0)</span>
+            <span class="cmd-ref-id">REF // POCKET CARD (v0.4.0)</span>
             <div class="cmd-ref-controls">
               <div class="mode-switch cmd-ref-toggle-hide-sm" role="group" aria-label="Reference layout">
                 <button type="button" class="mode-btn" data-ref-mode="card" aria-pressed="true">ASCII CARD</button>
@@ -520,34 +534,42 @@ dotplan ──┤
           </div>
 
           <div class="pocket-card-wrap" id="ref-view-card">
-            <pre class="pocket-card-body"><code id="pocket-card-raw"><span class="t-dim">┌─ </span><span class="t-cyan">&gt;. DOTPLAN</span><span class="t-dim"> ──────────── </span><span class="t-amber">UNIX POCKET REFERENCE CARD</span><span class="t-dim"> ───────── </span><span class="t-cyan">v0.3.0</span><span class="t-dim"> ┐</span>
+            <pre class="pocket-card-body"><code id="pocket-card-raw"><span class="t-dim">┌─ </span><span class="t-cyan">&gt;. DOTPLAN</span><span class="t-dim"> ──────────── </span><span class="t-amber">UNIX POCKET REFERENCE CARD</span><span class="t-dim"> ───────── </span><span class="t-cyan">v0.4.0</span><span class="t-dim"> ┐</span>
 <span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
-<span class="t-dim">│</span> <span class="t-amber">AUTHORING</span>  <span class="t-muted">(auto-sorts * done -&gt; + fix -&gt; - todo; -p pushes via git)</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span> <span class="t-amber">AUTHORING</span>  <span class="t-muted">(aliases: d/t/f/n/p/s/l · auto-sort * -&gt; + -&gt; - · -p git)</span> <span class="t-dim">│</span>
 <span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">init</span>     <span class="t-cyan">--plan-path &lt;f&gt; --login &lt;u&gt; --yes</span>  <span class="t-muted">Bootstrap file</span>  <span class="t-dim">│</span>
-<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">done</span>     <span class="t-cyan">"&lt;msg&gt;" [-P &lt;proj&gt;] [-p]</span>           <span class="t-muted">Log * completed</span> <span class="t-dim">│</span>
-<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">todo</span>     <span class="t-cyan">"&lt;msg&gt;" [-P &lt;proj&gt;] [-p]</span>           <span class="t-muted">Log - open item</span> <span class="t-dim">│</span>
-<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">fix</span>      <span class="t-cyan">["&lt;msg&gt;"] [-P &lt;proj&gt;] [-p]</span>         <span class="t-muted">Resolve - to +</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">done|d</span>   <span class="t-cyan">"&lt;msg&gt;|-" [-P &lt;proj&gt;] [-p]</span>         <span class="t-muted">Log * completed</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">todo|t</span>   <span class="t-cyan">"&lt;msg&gt;|-" [-P &lt;proj&gt;] [-p]</span>         <span class="t-muted">Log - open item</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">fix|f</span>    <span class="t-cyan">["&lt;msg&gt;"] [-P &lt;proj&gt;] [-p]</span>         <span class="t-muted">Resolve - to +</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">note|n</span>   <span class="t-cyan">"&lt;msg&gt;|-" [-P &lt;proj&gt;] [-p]</span>         <span class="t-muted">Log prose note</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">amend</span>    <span class="t-cyan">"&lt;msg&gt;|-" [-p]</span>                     <span class="t-muted">Fix last typo</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">undo</span>                                        <span class="t-muted">Revert / redo</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">carry</span>    <span class="t-cyan">[--all] [-P &lt;proj&gt;] [-p]</span>           <span class="t-muted">Move old - up</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">drop</span>     <span class="t-cyan">["&lt;match&gt;"] [-P &lt;proj&gt;] [-p]</span>       <span class="t-muted">Remove open -</span>   <span class="t-dim">│</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">project</span>  <span class="t-cyan">["&lt;name&gt;" | --rename | --list]</span>     <span class="t-muted">Switch / rename</span> <span class="t-dim">│</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">edit</span>                                        <span class="t-muted">Open in $EDITOR</span> <span class="t-dim">│</span>
 <span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
-<span class="t-dim">│</span> <span class="t-amber">INSPECTION, EXPORT &amp; SYNC</span>  <span class="t-muted">(agent-safe --json: status / log / show)</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span> <span class="t-amber">INSPECT, EXPORT &amp; AI</span>  <span class="t-muted">(agent-safe --json · built-in stdio MCP)</span>       <span class="t-dim">│</span>
 <span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
-<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">status</span>   <span class="t-cyan">[--json]</span>                           <span class="t-muted">Active + open -</span> <span class="t-dim">│</span>
-<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">log</span>      <span class="t-cyan">--days &lt;N&gt; [-P &lt;proj&gt;] [--json]</span>    <span class="t-muted">Recent blocks</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">status|s</span> <span class="t-cyan">[--json]</span>                           <span class="t-muted">Active + open -</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">log|l</span>    <span class="t-cyan">--days &lt;N&gt; [-P &lt;proj&gt;] [--json]</span>    <span class="t-muted">Recent blocks</span>   <span class="t-dim">│</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">rss</span>      <span class="t-cyan">--link &lt;url&gt; [-o plan.xml]</span>         <span class="t-muted">Export RSS 2.0</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">doctor</span>   <span class="t-cyan">[--json]</span>                           <span class="t-muted">Check env &amp; git</span> <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">mcp</span>                                         <span class="t-muted">Stdio MCP srv</span>   <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">completions</span> <span class="t-cyan">&lt;zsh|bash|fish&gt;</span>                 <span class="t-muted">Dynamic tab-cmp</span> <span class="t-dim">│</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">show</span>     <span class="t-cyan">[--json]</span>                           <span class="t-muted">Print plan.txt</span>  <span class="t-dim">│</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">push</span>                                        <span class="t-muted">Git add/ci/push</span> <span class="t-dim">│</span>
 <span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
 <span class="t-dim">│</span> <span class="t-amber">DAEMON &amp; CLIENT</span>  <span class="t-muted">(russh 0.66 · mlkem768x25519-sha256 PQ-SSH)</span>         <span class="t-dim">│</span>
 <span class="t-dim">│ ──────────────────────────────────────────────────────────────────── │</span>
 <span class="t-dim">│</span>  <span class="t-bold">dotplan</span> <span class="t-amber">serve</span>    <span class="t-cyan">--source &lt;url|file|.plans/&gt;</span>        <span class="t-muted">Start :2222/:22</span> <span class="t-dim">│</span>
-<span class="t-dim">│</span>  <span class="t-green">ssh alice@host</span>   <span class="t-muted">Interactive TUI (j/k, /, ?, r, q)</span>  <span class="t-muted">Solo or member</span>  <span class="t-dim">│</span>
-<span class="t-dim">│</span>  <span class="t-green">ssh team@host</span>    <span class="t-muted">Merged chronological team feed</span>     <span class="t-muted">.plans/ mode</span>    <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-green">ssh alice@host</span>   <span class="t-muted">TUI (j/k, a/o/p, /, ?, r, q)</span>       <span class="t-muted">Solo or member</span>  <span class="t-dim">│</span>
+<span class="t-dim">│</span>  <span class="t-green">ssh team@host</span>    <span class="t-muted">Merged feed (Tab switches view)</span>    <span class="t-muted">.plans/ mode</span>    <span class="t-dim">│</span>
 <span class="t-dim">│</span>  <span class="t-green">ssh -T host</span>      <span class="t-muted">Raw verbatim plan.txt to stdout</span>    <span class="t-muted">Exit 0, pipes</span>   <span class="t-dim">│</span>
 <span class="t-dim">│</span>                                                                      <span class="t-dim">│</span>
 <span class="t-dim">├─ </span><span class="t-muted">INSTALL: </span><span class="t-cyan">brew install iJustinCabral/tap/dotplan</span><span class="t-dim"> ────────────────────┤</span>
-<span class="t-dim">└─ </span><span class="t-muted">CRATES: </span><span class="t-cyan">cargo install dotplan</span><span class="t-dim"> ───── </span><span class="t-muted">ENV: DOTPLAN_CONFIG · MIT</span><span class="t-dim"> ──────┘</span></code></pre>
+<span class="t-dim">└─ </span><span class="t-muted">CRATES: </span><span class="t-cyan">cargo binstall dotplan</span><span class="t-dim"> ──── </span><span class="t-muted">ENV: DOTPLAN_CONFIG · MIT</span><span class="t-dim"> ──────┘</span></code></pre>
           </div>
 
           <div class="cmd-ref-grid" id="ref-view-grid" hidden>
@@ -555,37 +577,41 @@ dotplan ──┤
               <p class="cmd-bank-head">BANK 01 · AUTHOR</p>
               <ul class="cmd-list">
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">done</span> <span class="c-flag">"&lt;msg&gt;" [-P] [-p]</span></code>
+                  <code class="cmd-sig">dotplan <span class="c-sub">done|d</span> <span class="c-flag">"&lt;msg&gt;|-" [-P] [-p]</span></code>
                   <span class="cmd-gloss">Append * completed item</span>
                 </li>
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">todo</span> <span class="c-flag">"&lt;msg&gt;" [-P] [-p]</span></code>
+                  <code class="cmd-sig">dotplan <span class="c-sub">todo|t</span> <span class="c-flag">"&lt;msg&gt;|-" [-P] [-p]</span></code>
                   <span class="cmd-gloss">Append - open item</span>
                 </li>
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">fix</span> <span class="c-flag">["&lt;msg&gt;"] [-P] [-p]</span></code>
+                  <code class="cmd-sig">dotplan <span class="c-sub">fix|f</span> <span class="c-flag">["&lt;msg&gt;"] [-P] [-p]</span></code>
                   <span class="cmd-gloss">Resolve - in place as +</span>
                 </li>
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">project</span> <span class="c-flag">[&lt;name&gt;|--rename|--list]</span></code>
-                  <span class="cmd-gloss">Switch, list, or rename project</span>
+                  <code class="cmd-sig">dotplan <span class="c-sub">note|n</span> <span class="c-flag">"&lt;msg&gt;|-" [-P] [-p]</span></code>
+                  <span class="cmd-gloss">Log Carmack-style prose note</span>
                 </li>
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">edit</span></code>
-                  <span class="cmd-gloss">Open plan.txt in $EDITOR</span>
+                  <code class="cmd-sig">dotplan <span class="c-sub">amend</span> / <span class="c-sub">undo</span></code>
+                  <span class="cmd-gloss">Fix last typo or revert/redo</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">carry</span> / <span class="c-sub">drop</span></code>
+                  <span class="cmd-gloss">Carry old - up or drop stale -</span>
                 </li>
               </ul>
             </div>
 
             <div class="cmd-bank">
-              <p class="cmd-bank-head">BANK 02 · INSPECT &amp; EXPORT</p>
+              <p class="cmd-bank-head">BANK 02 · INSPECT &amp; AI</p>
               <ul class="cmd-list">
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">status</span> <span class="c-flag">[--json]</span></code>
+                  <code class="cmd-sig">dotplan <span class="c-sub">status|s</span> <span class="c-flag">[--json]</span></code>
                   <span class="cmd-gloss">Active project &amp; open - count</span>
                 </li>
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">log</span> <span class="c-flag">--days &lt;N&gt; [-P] [--json]</span></code>
+                  <code class="cmd-sig">dotplan <span class="c-sub">log|l</span> <span class="c-flag">--days &lt;N&gt; [-P] [--json]</span></code>
                   <span class="cmd-gloss">Filter recent date blocks</span>
                 </li>
                 <li class="cmd-item">
@@ -593,8 +619,12 @@ dotplan ──┤
                   <span class="cmd-gloss">Export RSS 2.0 XML feed</span>
                 </li>
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">show</span> <span class="c-flag">[--json]</span></code>
-                  <span class="cmd-gloss">Print raw plan.txt or JSON AST</span>
+                  <code class="cmd-sig">dotplan <span class="c-sub">doctor</span> <span class="c-flag">[--json]</span></code>
+                  <span class="cmd-gloss">Verify config, plan &amp; git remote</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">mcp</span></code>
+                  <span class="cmd-gloss">Run built-in stdio MCP server</span>
                 </li>
               </ul>
             </div>
@@ -603,8 +633,16 @@ dotplan ──┤
               <p class="cmd-bank-head">BANK 03 · SETUP, SYNC &amp; SERVE</p>
               <ul class="cmd-list">
                 <li class="cmd-item">
-                  <code class="cmd-sig">dotplan <span class="c-sub">init</span> <span class="c-flag">--plan-path &lt;f&gt; --yes</span></code>
-                  <span class="cmd-gloss">Write config.toml &amp; scaffold file</span>
+                  <code class="cmd-sig">dotplan <span class="c-sub">project|p</span> <span class="c-flag">[&lt;name&gt;|--rename|--list]</span></code>
+                  <span class="cmd-gloss">Switch, list, or rename project</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">completions</span> <span class="c-flag">&lt;zsh|bash|fish&gt;</span></code>
+                  <span class="cmd-gloss">Dynamic project tab-completion</span>
+                </li>
+                <li class="cmd-item">
+                  <code class="cmd-sig">dotplan <span class="c-sub">init</span> / <span class="c-sub">edit</span> / <span class="c-sub">show</span></code>
+                  <span class="cmd-gloss">Bootstrap, edit, or print plan</span>
                 </li>
                 <li class="cmd-item">
                   <code class="cmd-sig">dotplan <span class="c-sub">push</span> <span class="c-flag">[-m "&lt;msg&gt;"]</span></code>
@@ -690,7 +728,7 @@ dotplan ──┤
     <!-- 7. Footer & Hardware CRT Phosphor Controls -->
     <footer>
       <div class="footer-inner">
-        <span>EOF · dotplan v0.3.0 · MIT LICENSE</span>
+        <span>EOF · dotplan v0.4.0 · MIT LICENSE</span>
         <div class="footer-links">
           <a href={REPO_URL} target="_blank" rel="noreferrer">github ↗</a>
           <a href="/format.txt">plan.txt spec</a>
@@ -771,9 +809,9 @@ dotplan ──┤
       team: document.getElementById('preview-team'),
     };
     const previewFooters = {
-      tui: ['j/k ↑/↓ · / search · ? help · r refresh · q quit', '[PQ-SSH · ALL]'],
+      tui: ['j/k · a/o/p filter · / search · ? help · q quit', '[PQ-SSH · ALL]'],
       raw: ['$ ssh -T plan.bytescience.org | head -n 20', '[EXIT 0 · UTF-8]'],
-      team: ['$ ssh team@host  (or ssh alice@host)', '[MULTI-USER · .PLANS/]'],
+      team: ['Tab switch view · a/o/p filter · / search · q quit', '[MULTI-USER · .PLANS/]'],
     };
     const footerLeft = document.getElementById('preview-footer-left');
     const footerRight = document.getElementById('preview-footer-right');

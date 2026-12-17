@@ -81,6 +81,8 @@ Programmatic Inspection & Export
 - `dotplan log --days <N> [--project "<name>"] [--json]` filters recent date
   blocks for standups or changelogs.
 - `dotplan rss --link <url> [-o ./public/plan.xml]` exports an RSS 2.0 XML feed.
+- `dotplan doctor [--json]` checks config, `plan.txt`, `status_file`, and Git remote health.
+- `dotplan mcp` exposes a local stdio Model Context Protocol server (`plan_status`, `plan_done`, `plan_todo`, `plan_fix`, `plan_note`, `plan_project`, `plan_push`, etc.).
 
 Multi-User .plans/ Mode (v0.3.0+)
 ---------------------------------

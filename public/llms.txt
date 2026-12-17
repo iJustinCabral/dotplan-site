@@ -39,9 +39,11 @@ curl -fsSL https://github.com/iJustinCabral/dotplan/releases/latest/download/dot
 chmod +x "$HOME/.local/bin/dotplan"
 ```
 
-Option D — Install via Cargo (crates.io):
+Option D — Install via Cargo (`crates.io` or `cargo-binstall`):
 
 ```sh
+cargo binstall dotplan
+# or compile from source:
 cargo install dotplan
 ```
 
@@ -68,18 +70,43 @@ If `--plan-path` does not exist, `dotplan init` creates parent directories and s
 Always pass explicit arguments so commands never prompt interactively:
 
 ```sh
-dotplan done "<completed item>"          # appends `* <item>` under today's [YYYY-MM-DD]
-dotplan todo "<open item>"               # appends `- <item>` under today's [YYYY-MM-DD]
-dotplan fix "<resolved item>"            # replaces matching `- ` item in place with `+ `, or appends `+ `
-dotplan project "<project name>"         # switch/create active `Project:` header (and optional status_file)
+dotplan done "<completed item>"          # alias: d (pass `-` to read from stdin)
+dotplan todo "<open item>"               # alias: t
+dotplan fix "<resolved item>"            # alias: f (replaces matching `- ` in place with `+ `)
+dotplan note "<prose reflection>"        # alias: n (Carmack-style note, no bullet prefix)
+dotplan amend "<corrected text>"         # fix typo in last written entry, keeping prefix
+dotplan undo                             # restore previous plan.txt (run again to redo)
+dotplan carry --all [-P "<project>"]     # move older open `- ` items into today's date block
+dotplan drop "<matching text>" [-P "<p>"] # remove an obsolete open `- ` item
+dotplan project "<project name>"         # alias: p (switch/create active Project: header)
 dotplan project --rename "<new>" [--from "<old>"]  # rename a project title everywhere in plan.txt
 dotplan project --list                   # list all known projects in plan.txt
-dotplan status [--json]                  # compact summary of active project, updated date, and open `- ` items
-dotplan log --days 7 [--project "<p>"] [--json]  # filter recent date blocks for standups or changelogs
+dotplan status [--json]                  # alias: s (active project, updated date, open `- ` items)
+dotplan log --days 7 [--project "<p>"] [--json]  # alias: l (filter recent date blocks)
 dotplan rss --link https://site/plan.txt [-o ./public/plan.xml]  # export RSS 2.0 XML feed
+dotplan doctor [--json]                  # verify config, plan.txt health, and git remote readiness
+dotplan completions <zsh|bash|fish>      # dynamic shell completion scripts
+dotplan mcp                              # built-in local stdio JSON-RPC 2.0 MCP server
 dotplan show --json                      # inspect parsed header, projects, sections, and open `- ` items
 dotplan push                             # git add + commit + push plan.txt in its containing repo
 ```
+
+## 3B. Built-In Local MCP Server (`dotplan mcp`)
+
+Connect Claude Code, Claude Desktop, Gemini CLI, Cursor, Windsurf, or Antigravity directly over stdio with zero extra dependencies:
+
+```json
+{
+  "mcpServers": {
+    "dotplan": {
+      "command": "dotplan",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Tools: `plan_status`, `plan_show`, `plan_log`, `plan_done`, `plan_todo`, `plan_fix`, `plan_note`, `plan_project`, `plan_push`. Resources: `dotplan://plan.txt`, `dotplan://status`.
 
 Optional flags:
 - `-P` / `--project "<name>"` on `done`, `todo`, or `fix` targets a specific `# <Project>` subsection without switching the active `Project:` header.
