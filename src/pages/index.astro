@@ -342,7 +342,15 @@ Plan:
             <div class="step-block">
               <p class="step-title">02 / Connect natively via built-in stdio MCP server (v0.4.0)</p>
               <div class="code-card">
-                <pre id="agent-mcp-cmd">&#123;
+                <pre id="agent-mcp-cli"># Claude Code / Gemini CLI / Codex CLI:
+claude mcp add dotplan -- dotplan mcp
+gemini mcp add dotplan dotplan mcp
+codex mcp add dotplan -- dotplan mcp</pre>
+                <button type="button" class="copy-btn" data-copy-target="agent-mcp-cli">[ Copy ]</button>
+              </div>
+              <div class="code-card">
+                <pre id="agent-mcp-cmd">// Antigravity (~/.gemini/config/mcp_config.json), Cursor, or Claude Desktop:
+&#123;
   "mcpServers": &#123;
     "dotplan": &#123; "command": "dotplan", "args": ["mcp"] &#125;
   &#125;

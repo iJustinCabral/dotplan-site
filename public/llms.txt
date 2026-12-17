@@ -93,7 +93,22 @@ dotplan push                             # git add + commit + push plan.txt in i
 
 ## 3B. Built-In Local MCP Server (`dotplan mcp`)
 
-Connect Claude Code, Claude Desktop, Gemini CLI, Cursor, Windsurf, or Antigravity directly over stdio with zero extra dependencies:
+Connect any MCP-compatible agent directly over stdio with zero extra dependencies. During onboarding, offer to register `dotplan` in the user's agent config using whichever client they use:
+
+One-line CLI registrations:
+
+```sh
+# Claude Code
+claude mcp add dotplan -- dotplan mcp
+
+# Gemini CLI
+gemini mcp add dotplan dotplan mcp
+
+# OpenAI Codex CLI
+codex mcp add dotplan -- dotplan mcp
+```
+
+Or add to JSON MCP config (`~/.gemini/config/mcp_config.json` for Antigravity, `.cursor/mcp.json` for Cursor, or `claude_desktop_config.json` for Claude Desktop):
 
 ```json
 {
@@ -107,6 +122,8 @@ Connect Claude Code, Claude Desktop, Gemini CLI, Cursor, Windsurf, or Antigravit
 ```
 
 Tools: `plan_status`, `plan_show`, `plan_log`, `plan_done`, `plan_todo`, `plan_fix`, `plan_note`, `plan_project`, `plan_push`. Resources: `dotplan://plan.txt`, `dotplan://status`.
+
+Recommended agent habit: at the end of a coding session, inspect `plan_status` + recent `git log`, draft 1–3 concise Carmack-style `* ` / `+ ` bullets, ask the user for a quick nod, then log and call `plan_push`.
 
 Optional flags:
 - `-P` / `--project "<name>"` on `done`, `todo`, or `fix` targets a specific `# <Project>` subsection without switching the active `Project:` header.
