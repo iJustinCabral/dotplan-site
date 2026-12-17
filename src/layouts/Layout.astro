@@ -2,11 +2,13 @@
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
-  title = 'dotplan — Your terminal todo list & public .plan build log over SSH',
-  description = 'Track what you shipped (*), fixed (+), and what is next (-) in one plain-text file in Git. Built-in MCP server for AI agents and $0 Zero-VPS SSH publishing inspired by John Carmack.',
+  title = 'dotplan — Your terminal todo list & .plan build log',
+  description = 'Track what you shipped (*), fixed (+), and what is next (-) in one plain-text file in Git. Built-in MCP for AI agents and $0 SSH hosting at plan.dotplan.sh.',
+  ogImage = 'https://dotplan.sh/og-image.png',
 } = Astro.props;
 ---
 
@@ -35,6 +37,7 @@ const {
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,10 +46,26 @@ const {
     />
     <title>{title}</title>
     <link rel="canonical" href="https://dotplan.sh/" />
+
+    <!-- OpenGraph (iMessage, Discord, Slack, LinkedIn, Threads) -->
+    <meta property="og:site_name" content="dotplan" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://dotplan.sh/" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="dotplan — Your todo list. Your build log. One plain-text file over SSH." />
+
+    <!-- X / Twitter Large Image Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="dotplan — Your todo list. Your build log. One plain-text file over SSH." />
   </head>
   <body>
     <slot />
