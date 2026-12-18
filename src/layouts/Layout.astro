@@ -6,8 +6,8 @@ interface Props {
 }
 
 const {
-  title = 'dotplan — Your terminal todo list & .plan build log',
-  description = 'Track what you shipped (*), fixed (+), and what is next (-) in one plain-text file in Git. Built-in MCP for AI agents and $0 SSH hosting at plan.dotplan.sh.',
+  title = 'dotplan — Your daily .plan in one plain-text file',
+  description = 'Type dotplan to run your day in a live terminal TUI—or log in one second from CLI or AI agent. Plain text in Git, streamable over SSH for $0.',
   ogImage = 'https://dotplan.sh/og-image.png',
 } = Astro.props;
 ---
@@ -18,16 +18,13 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#040705" />
+    <meta name="theme-color" content="#050506" />
     <script is:inline>
       (() => {
         try {
           const p = localStorage.getItem('dotplan_phosphor');
           if (p === 'green' || p === 'amber' || p === 'ice') {
             document.documentElement.dataset.phosphor = p;
-            const colors = { green: '#040705', amber: '#050608', ice: '#04070b' };
-            const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', colors[p]);
           }
           const crt = localStorage.getItem('dotplan_crt');
           if (crt === 'off') {
@@ -47,7 +44,7 @@ const {
     <title>{title}</title>
     <link rel="canonical" href="https://dotplan.sh/" />
 
-    <!-- OpenGraph (iMessage, Discord, Slack, LinkedIn, Threads) -->
+    <!-- OpenGraph -->
     <meta property="og:site_name" content="dotplan" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -58,14 +55,14 @@ const {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="dotplan — Your todo list. Your build log. One plain-text file over SSH." />
+    <meta property="og:image:alt" content="dotplan — Your daily .plan in one plain-text file over SSH." />
 
     <!-- X / Twitter Large Image Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="dotplan — Your todo list. Your build log. One plain-text file over SSH." />
+    <meta name="twitter:image:alt" content="dotplan — Your daily .plan in one plain-text file over SSH." />
   </head>
   <body>
     <slot />

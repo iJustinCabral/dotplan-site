@@ -59,8 +59,8 @@ async function captureWithPlaywright(playwright) {
     }));
     await desktop.screenshot({ path: path.join(PREVIEWS_DIR, 'desktop.png'), fullPage: true });
 
-    // Interactive check: switch to P3 Amber phosphor + Team Finger Ring showcase tab
-    await desktop.click('[data-showcase-tab="team"]');
+    // Interactive check: switch to P3 Amber phosphor + Team Finger Ring archive tab
+    await desktop.click('[data-archive-tab="team"]');
     await desktop.click('[data-phosphor-set="amber"]');
     await desktop.waitForTimeout(150);
     await desktop.screenshot({ path: path.join(PREVIEWS_DIR, 'desktop-amber.png'), fullPage: true });
@@ -180,7 +180,7 @@ async function captureWithChromeCDP(chromePath) {
         1440,
         900,
         'desktop-amber.png',
-        `document.querySelector('[data-showcase-tab="team"]')?.click(); document.querySelector('[data-phosphor-set="amber"]')?.click();`
+        `document.querySelector('[data-archive-tab="team"]')?.click(); document.querySelector('[data-phosphor-set="amber"]')?.click();`
       );
       const mOverflow = await snap(
         390,

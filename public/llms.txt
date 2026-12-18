@@ -65,9 +65,11 @@ Optional flags:
 
 If `--plan-path` does not exist, `dotplan init` creates parent directories and scaffolds a valid starter `plan.txt`. If it already exists, `dotplan init` leaves it untouched.
 
-## 3. Authoring Commands (Agent-Safe)
+## 3. Authoring Commands (Interactive TUI + Agent-Safe CLI)
 
-Always pass explicit arguments so commands never prompt interactively:
+Humans can run bare `dotplan` in any terminal to open the interactive daily `.plan` studio (`d`/`t`/`f`/`n`, `Space` resolve, `*`/`+`/`-` symbol toggle, `e` edit, `x` drop, `u` undo, `c` carry, `p` project, `P` push).
+
+For scripts and AI coding agents, always pass explicit arguments so commands never prompt interactively:
 
 ```sh
 dotplan done "<completed item>"          # alias: d (pass `-` to read from stdin)
